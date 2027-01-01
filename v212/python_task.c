@@ -97,3 +97,7 @@ void micropython_task(void *arg) {
     MAIL=0x600dcafe;
     for(;;) vTaskDelay(portMAX_DELAY);
 }
+/* Picolibc assert routes to simulated fail mailbox, not nonexistent stderr. */
+void __assert_func(const char *file, int line, const char *func, const char *expr) {
+    (void)file; (void)func; (void)expr; mp_fail(0x4000u|((unsigned)line&0xfffu)); for(;;){}
+}
