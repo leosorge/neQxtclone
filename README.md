@@ -82,3 +82,6 @@ DDR3/network, EEM hardware or place-and-route in the estimate.
 
 ### V2.10 — upstream ARTIQ RTIO prototype
 [Run 53148927094](https://github.com/leosorge/neQxtclone/actions/runs/53148927094) passed Verilator and Yosys. Five scheduled MMIO events 80 ticks apart, SPAD input timestamps, 2481 cycles, 283 Wishbone transactions, 2 deliberate bus faults. Mapped 7063 logic LUTs + 58 RAM32M (232 equivalent physical LUTs), 6514 FF/latches, 16 BRAM, 1 DSP. See [V2.10 results](docs/v210-results.md). Prototype only, no native ARTIQ runtime, physical EEM PHY or timing closure.
+
+### V2.11 — FreeRTOS on Ibex
+[Run 53151296969](https://github.com/leosorge/neQxtclone/actions/runs/53151296969) passed actual FreeRTOS V11.1.0 RV32IMC on unchanged V2.10 RTL. Three tasks + idle, static queue, four timer IRQs, external IRQ, five ARTIQ RTIO events, SPAD; 597766 cycles, 100955 transactions, zero bus errors. Text/data/BSS: 6960/12/6768 bytes. See [V2.11 results](docs/v211-results.md). MicroPython and physical FPGA implementation remain pending.
