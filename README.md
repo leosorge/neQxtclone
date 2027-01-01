@@ -93,3 +93,7 @@ DDR3/network, EEM hardware or place-and-route in the estimate.
 
 ### V2.13 — MicroPython five-module API + new Artix-7 synthesis
 [Run 53153761100](https://github.com/leosorge/neQxtclone/actions/runs/53153761100) passed the actual interpreter/RTOS, five-module API, RTIO sequencing and interlock regression plus full prototype XC7 logical synthesis. 9,745,422 cycles, 1,397,130 transactions, zero bus errors. Used 7,204 LUT equivalents, 6,530 FF/latch, 64 BRAM36 and 1 DSP; 215,868 bytes firmware. See [V2.13 report](docs/v213-results.md).
+
+
+### V2.14 — UART and MicroPython console
+[Run 53154715731](https://github.com/leosorge/neQxtclone/actions/runs/53154715731) passed actual UART bit-level console simulation and full prototype XC7 synthesis. 22,314,360 cycles, 3,115,713 transactions, zero bus errors, 343 host TX/840 host RX bytes. 7,316 LUT equivalents, 6,601 FF/latch, 64 BRAM36, 1 DSP. See [V2.14 results](docs/v214-results.md).
