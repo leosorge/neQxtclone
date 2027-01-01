@@ -35,7 +35,8 @@ class RTIO(Module):
         self.async_error=Signal(3,name="async_error")
         o=rtlink.OInterface(64,enable_replace=False)
         i=rtlink.IInterface(4,timestamped=True)
-        channels=[Channel(rtlink.Interface(o,i),ififo_depth=16)]
+        dummy=rtlink.OInterface(64,enable_replace=False)
+        channels=[Channel(rtlink.Interface(o,i),ififo_depth=16),Channel(rtlink.Interface(dummy))]
         cr=cri.Interface()
         self.submodules.tsc=TSC()
         self.submodules.sed=SED(channels,0,lane_count=2,fifo_depth=16,interface=cr)
@@ -51,7 +52,7 @@ class RTIO(Module):
             self.o_status.eq(cr.o_status),self.i_status.eq(cr.i_status),
             self.i_data.eq(cr.i_data),self.i_timestamp.eq(cr.i_timestamp),
             self.event_stb.eq(o.stb),self.event_data.eq(o.data),o.busy.eq(0),
-            i.stb.eq(self.input_stb),i.data.eq(self.input_data),
+            i.stb.eq(self.input_stb),i.data.eq(self.input_data),dummy.busy.eq(0),
             self.async_error.eq(Cat(self.sed.sequence_error,self.sed.collision,self.sed.busy))
         ]
 
