@@ -1,0 +1,13 @@
+port,board,role,status
+0,Urukul 4410 RF,EEM0 RF DDS single,proposed
+1,Urukul 4410 A,EEM0 DDS 0-3,proposed
+2,Urukul 4410 A,EEM1 TTL switches 0-3,proposed
+3,Urukul 4410 B,EEM0 DDS 4-7,proposed
+4,Urukul 4410 B,EEM1 TTL switches 4-7,proposed
+5,Urukul 4410 C,EEM0 DDS 8-11,proposed
+6,Urukul 4410 C,EEM1 TTL switches 8-11,proposed
+7,DC48 custom,3 parallel DAC81416 and shared SCLK CS LDAC,logical test only
+8,Sampler 5108,standalone ADC monitor,proposed
+9,2118 BNC-TTL,SPAD and oven command/status (4 IN 4 OUT),logical test only
+10,Reserved,unallocated,free
+11,Reserved,unallocated,free

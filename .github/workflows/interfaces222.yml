@@ -1,0 +1,49 @@
+name: V2.22 consolidated EEM and timestamped DC
+on:
+  push:
+    branches: [main]
+    paths: ['v222/**', '.github/workflows/interfaces222.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  adapters:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: YosysHQ/setup-oss-cad-suite@v4
+        with:
+          github-token: ${{ github.token }}
+          version: "2027-01-01"
+      - name: Icarus and Verilator RTL tests
+        run: |
+          set -o pipefail
+          mkdir -p build/v222
+          iverilog -g2012 -s test222 -o build/v222/test v222/dc_ttl.sv v222/test.sv
+          vvp build/v222/test | tee build/v222/icarus.log
+          verilator --binary --timing -Wno-fatal --top-module test222 --Mdir build/v222/obj v222/dc_ttl.sv v222/test.sv > build/v222/compile.log 2>&1
+          build/v222/obj/Vtest222 | tee build/v222/verilator.log
+          python - <<'PY'
+          import csv
+          rows=list(csv.DictReader(open('v222/eem.csv')))
+          assert [int(r['port']) for r in rows]==list(range(12))
+          assert sum(r['status']=='free' for r in rows)==2
+          print('PASS 10 occupied EEM, 2 free')
+          PY
+      - name: Adapter only xc7 synthesis
+        run: |
+          yosys -Q -l build/v222/synthesis.log -p 'read_verilog -sv v222/dc_ttl.sv; hierarchy -check -top adapter222; synth_xilinx -family xc7 -top adapter222 -flatten -noiopad -noclkbuf; check -assert; stat; write_json build/v222/mapped.json'
+          python v222/resources.py
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v222-interface-evidence
+          path: |
+            build/v222/*.log
+            build/v222/resources.json
+            build/v222/mapped.json
+          retention-days: 7
