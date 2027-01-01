@@ -12,6 +12,7 @@ module dc241 #(parameter RAM_STYLE="distributed")(
 );
  (* ram_style=RAM_STYLE *) reg [47:0] bank[0:15];
  reg [47:0] row_data;
+ reg [3:0] channel;
  // Sequential write + synchronous read; no reset on RAM data. Valid bits protect uninitialized rows.
  assign stage_ready=!rst&&!fault&&!busy&&!prepared&&!armed;
  always @(posedge clk)begin
@@ -20,7 +21,6 @@ module dc241 #(parameter RAM_STYLE="distributed")(
  end
  always @(posedge clk)if(rst)stage_valid<=0;else if(stage_write&&stage_ready)stage_valid[stage_row]<=1;
  reg [23:0] sh0,sh1,sh2;
- reg [3:0] channel;
  reg [4:0] bitnum;
  reg [3:0] ticks;
  reg [3:0] state;

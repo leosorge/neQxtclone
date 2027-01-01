@@ -7,6 +7,20 @@ reg permit=1,dc_configured=1,dds_configured=1,sampler_configured=1,oven_configur
 reg [3:0] urukul_rev9=4'b1010;reg [31:0] att_stage=0;
 reg [767:0] dc_codes=0;reg [415:0] frequencies=0;reg [207:0] phases=0,amplitudes=0;
 reg [3:0] ttl_in=14;wire adc_miso;
+wire ack,err;wire [31:0] rdata,events,spad_count;wire spad_result;
+wire [63:0] now;wire [7:0] errors;wire dc_cs_n,dc_sclk,dc_ldac_n;wire [2:0] dc_sdi;
+wire [3:0] dds_sclk,dds_mosi,dds_update,ttl_out;wire [11:0] dds_cs,laser_candidate,laser_gate;
+wire adc_cnv,adc_sclk,adc_cs_n,oven_candidate,rf_gate;
+wire [127:0] samples,att_shadow;wire [95:0] urukul_status;
+wire [12:0] pending,committed;wire [2:0] faults,sync_candidate;
+wire [3:0] init_ready;wire maintenance_busy,maintenance_fault;
+reg [3:0] dds_miso;
+`ifdef BLOCK_RAM
+localparam RAM_STYLE="block";
+`else
+localparam RAM_STYLE="distributed";
+`endif
+rtio241 #(.TICKS_US(1),.HALF(2),.LOCK_TRIES(3),.RAM_STYLE(RAM_STYLE)) dut(.*);
 localparam [127:0] ADC=128'h8001_7777_0000_ffff_0123_4567_aaaa_5555;
 integer ai=0,dc_frames=0,dc_bits=0,ldacs=0;reg [23:0] dc_rx[0:2];reg [63:0] dc_deadline,dc_start;
 assign adc_miso=ADC[127-ai];
@@ -30,20 +44,7 @@ always @(negedge dc_ldac_n) if(!rst)begin
  ldacs=ldacs+1;
 end
 
-wire ack,err;wire [31:0] rdata,events,spad_count;wire spad_result;
-wire [63:0] now;wire [7:0] errors;wire dc_cs_n,dc_sclk,dc_ldac_n;wire [2:0] dc_sdi;
-wire [3:0] dds_sclk,dds_mosi,dds_update,ttl_out;wire [11:0] dds_cs,laser_candidate,laser_gate;
-wire adc_cnv,adc_sclk,adc_cs_n,oven_candidate,rf_gate;
-wire [127:0] samples,att_shadow;wire [95:0] urukul_status;
-wire [12:0] pending,committed;wire [2:0] faults,sync_candidate;
-wire [3:0] init_ready;wire maintenance_busy,maintenance_fault;
-reg [3:0] dds_miso;
-`ifdef BLOCK_RAM
-localparam RAM_STYLE="block";
-`else
-localparam RAM_STYLE="distributed";
-`endif
-rtio241 #(.TICKS_US(1),.HALF(2),.LOCK_TRIES(3),.RAM_STYLE(RAM_STYLE)) dut(.*);
+
 integer board=0,selcode=0,nb=0,rdidx=0,n=0,profiles=0,verified=0,cfgframes=0,attframes=0,updates=0;
 reg [71:0] rxword=0;
 reg [31:0] atten[0:3];
