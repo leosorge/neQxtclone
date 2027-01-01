@@ -79,3 +79,6 @@ DDR3/network, EEM hardware or place-and-route in the estimate.
 
 ### V2.8.1 — traps, IRQ and BRAM regression
 [Verilator run 53147684084](https://github.com/leosorge/neQxtclone/actions/runs/53147684084) passed: 1,529 cycles, 133 Wishbone transactions, two intentional access errors; four synchronous traps and timer, software and external machine interrupts. The explicit reset transition fixes the original CSR problem; pinned Ibex requires Smrnmi NMIE (CSR 0x744 bit 3) enabled before IRQs. V2.9 BRAM-compatible RAM runs the full regression. This is not yet a FreeRTOS port.
+
+### V2.10 — upstream ARTIQ RTIO prototype
+[Run 53148927094](https://github.com/leosorge/neQxtclone/actions/runs/53148927094) passed Verilator and Yosys. Five scheduled MMIO events 80 ticks apart, SPAD input timestamps, 2481 cycles, 283 Wishbone transactions, 2 deliberate bus faults. Mapped 7063 logic LUTs + 58 RAM32M (232 equivalent physical LUTs), 6514 FF/latches, 16 BRAM, 1 DSP. See [V2.10 results](docs/v210-results.md). Prototype only, no native ARTIQ runtime, physical EEM PHY or timing closure.
