@@ -15,6 +15,16 @@ for f in d["files"]:
 for key,p in d.get("parameters",{}).items():
     if p.get("paramtype")=="vlogdefine":
         defs[key]=p.get("default")
+# Upstream declares an unused lint-only reduction as variable initialization.
+# Slang correctly rejects runtime port references in initialization; use a wire
+# declaration (continuous assignment) in the synthesis export only.
+ibex_top=[Path(x) for x in files if Path(x).name=="ibex_top.sv"]
+assert len(ibex_top)==1
+p=ibex_top[0]
+src=p.read_text()
+old="logic unused_scramble_inputs ="
+assert src.count(old)==1
+p.write_text(src.replace(old,"wire unused_scramble_inputs ="))
 files.append(str(build/"neqxt_soc_v29.sv"))
 assert len(files)>20, files
 flags=[f"-I{x}" for x in sorted(includes)]+[f"-D{k}"+(f"={v}" if v is not None else "") for k,v in defs.items()]

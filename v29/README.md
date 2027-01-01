@@ -13,3 +13,8 @@ Device capacity: XC7A100T-3FGG484E (Kasli v2), 63,400 LUTs, 126,800 FF,
 https://m-labs.hk/docs/sinara-datasheets/1124.pdf
 AMD 7-series product table for capacities:
 https://www.avnet.com/opasdata/d120001/medias/docus/3/%24v2/Xilinx_Artix7-Product-Table.pdf
+Synthesis-export-only compatibility adjustment: the pinned upstream Ibex top
+declares the unused no-scramble lint reduction with a variable initializer
+referencing input nets. Elaboration rejects this; the export converts it to a
+wire declaration. It has no functional consumers. The pinned checkout and
+V2.8 simulation remain unchanged.
