@@ -56,3 +56,16 @@ Studio rimane separato.
 V2.7 passed Icarus (890 assertions) and Yosys Artix-7 peripheral synthesis in
 [run 53127906928](https://github.com/leosorge/neQxtclone/actions/runs/53127906928).
 See docs/validation.txt. V2.8 is the Ibex integration experiment; see v28/README.md.
+
+### V2.8 — Ibex functional integration (2027-01-01)
+[Verilator run 53130226627](https://github.com/leosorge/neQxtclone/actions/runs/53130226627)
+passed with actual upstream Ibex RTL and RV32IMC machine code: 1158 simulation
+cycles, 123 Wishbone transactions, 0 bus errors. The test exercises RAM byte
+lanes, multiply and compressed instructions, RF, all 48 DC codes and commit,
+DDS/laser, oven, SPAD ideal pulses and final disarm.
+Evidence: [build and simulation logs, ELF and disassembly](https://github.com/leosorge/neQxtclone/actions/runs/53130226627/artifacts/18398355322).
+The earlier CSR/trap test failed on csrw mtvec; exception recovery and interrupt
+handling are not validated, so this is not yet a FreeRTOS-capable SoC verification.
+The simulation includes a local 64 KiB RAM and an experimental single-request
+OBI-style to Wishbone bridge. No ARTIQ/RTIO, physical EEM drivers, complete SoC
+synthesis, timing closure, or Vivado bitstream yet.
