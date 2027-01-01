@@ -97,3 +97,7 @@ DDR3/network, EEM hardware or place-and-route in the estimate.
 
 ### V2.14 — UART and MicroPython console
 [Run 53154715731](https://github.com/leosorge/neQxtclone/actions/runs/53154715731) passed actual UART bit-level console simulation and full prototype XC7 synthesis. 22,314,360 cycles, 3,115,713 transactions, zero bus errors, 343 host TX/840 host RX bytes. 7,316 LUT equivalents, 6,601 FF/latch, 64 BRAM36, 1 DSP. See [V2.14 results](docs/v214-results.md).
+
+
+### V2.15 — QuantumProgram MicroPython library
+[Run 53156066002](https://github.com/leosorge/neQxtclone/actions/runs/53156066002) passed the independent host unitary/Bell/GHZ12 tests and actual target MicroPython compiler/UART regression. 57,527,136 simulated cycles, 7,940,473 transactions, zero bus errors. 223,076-byte firmware in 256 KiB. Symbolic logical operations only; calibrated physical backend pending. See [V2.15 results](docs/v215-results.md).
