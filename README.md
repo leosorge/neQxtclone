@@ -69,3 +69,10 @@ handling are not validated, so this is not yet a FreeRTOS-capable SoC verificati
 The simulation includes a local 64 KiB RAM and an experimental single-request
 OBI-style to Wishbone bridge. No ARTIQ/RTIO, physical EEM drivers, complete SoC
 synthesis, timing closure, or Vivado bitstream yet.
+
+### V2.9 — mapped full SoC
+[Yosys run 53131399419](https://github.com/leosorge/neQxtclone/actions/runs/53131399419)
+passed: 5,849 logic LUTs, 5,100 FF/latches, 16 RAMB36E1, 1 DSP48E1.
+See [V2.9 results](docs/v29-results.md) for capacity and limitations.
+64 KiB local RAM maps to block RAM rather than LUTRAM; no ARTIQ/RTIO,
+DDR3/network, EEM hardware or place-and-route in the estimate.
