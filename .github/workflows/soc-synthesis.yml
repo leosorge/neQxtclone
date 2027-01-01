@@ -1,0 +1,46 @@
+name: V2.9 full SoC Artix-7 synthesis
+on:
+  push:
+    branches: [main]
+    paths: ['v29/**', '.github/workflows/soc-synthesis.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  xc7-soc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: YosysHQ/setup-oss-cad-suite@v4
+        with:
+          github-token: ${{ github.token }}
+      - name: Fetch pinned Ibex and FuseSoC
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends binutils-riscv64-unknown-elf python3-venv
+          git init "$RUNNER_TEMP/ibex"
+          git -C "$RUNNER_TEMP/ibex" remote add origin https://github.com/lowRISC/ibex.git
+          git -C "$RUNNER_TEMP/ibex" fetch --depth 1 origin 8dab66b514ab57f9705cfbaaf70d272fa27c58cc
+          git -C "$RUNNER_TEMP/ibex" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/ibex" rev-parse HEAD)" = 8dab66b514ab57f9705cfbaaf70d272fa27c58cc
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check fusesoc==2.4.3 mako pyyaml packaging hjson typeguard==2.13.3 portalocker pydantic svg.py typing-utils pathlib3x
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: Synthesize V2.8 SoC with full digital interfaces
+        run: bash v29/synth.sh "$RUNNER_TEMP/ibex"
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v29-synthesis
+          path: |
+            build/v29/synthesis.log
+            build/v29/synth.ys
+            build/v29/resources.*
+            build/v29/neqxt_soc_v29.sv
+            build/v29/mapped.json
+          retention-days: 7
+          if-no-files-found: warn
