@@ -1,7 +1,17 @@
 """Generate genuine upstream ARTIQ SED + TSC + InputCollector, same-clock prototype."""
 from migen import *
 from migen.fhdl import verilog
-from artiq.gateware.rtio import rtlink, cri, Channel, TSC
+# Avoid importing unrelated host analyzer/DMA Python dependencies. The
+# pinned RTIO source modules themselves are imported unchanged.
+import artiq.gateware, sys, types
+from pathlib import Path
+rtio_pkg=types.ModuleType("artiq.gateware.rtio")
+rtio_pkg.__path__=[str(Path(artiq.gateware.__file__).parent/"rtio")]
+sys.modules[rtio_pkg.__name__]=rtio_pkg
+artiq.gateware.rtio=rtio_pkg
+from artiq.gateware.rtio import rtlink, cri
+from artiq.gateware.rtio.channel import Channel
+from artiq.gateware.rtio.tsc import TSC
 from artiq.gateware.rtio.sed.core import SED
 from artiq.gateware.rtio.input_collector import InputCollector
 from pathlib import Path
