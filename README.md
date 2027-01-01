@@ -1,5 +1,53 @@
-# neQxtclone — controller didattico a ioni intrappolati
+# neQxt V2.7 — periferiche RTL sperimentali
+## Stato
+Bozza SystemVerilog destinata alla futura integrazione Ibex/OBI–Wishbone su Kasli v2 (Artix-7). Non è un bitstream, non è un'implementazione neQxt originale né un controllo sicuro di laboratorio. Il codice non è stato compilato o simulato da un simulatore HDL: Icarus e Yosys non risultano installati nell'ambiente Linux usato, l'installazione non è disponibile. Nessun dato di timing o risorse misurato.
 
-Progetto indipendente e sperimentale, non affiliato a neQxt e non basato su sorgenti proprietari. V2.7: banco periferiche SystemVerilog, simulazione Icarus e sintesi indicativa Yosys per Artix-7. Nessun bitstream o sistema fisico validato.
+## Contenuto
+- `rtl/neqxt_peripherals.sv`: banco registri e logica digitale.
+- `tb/tb_peripherals.sv`: testbench autocontrollante, arresto al primo errore; 125 MHz simulati.
+- `docs/registers.csv`: mappa completa (151 indirizzi, 150 ereditati e uno aggiunto).
+- `tools/check_map.py`: controllo statico di copertura degli indirizzi.
+- `run_test.sh`: compilazione Icarus e simulazione con vvp; `synth_yosys.sh`: sintesi indicativa xc7, senza I/O pad o place-and-route.
+- `docs/validation.txt`: risultati effettivi e blocchi.
 
-V2.8: Ibex/OBI–Wishbone e verifica con Verilator; Vivado previsto successivamente.
+## Interfacce
+Wishbone Classic, indirizzamento byte 32 bit, dati 32 bit, clock sincrono, reset attivo alto. Solo word allineate con SEL=1111; altri accessi ERR. Risposte ACK/ERR combinatorie durante CYC/STB, campionate dal master sul fronte di salita. Ogni fronte valido scrive una sola transazione; il master deve terminare STB o presentare la successiva richiesta. Non pipelined, non burst. Ibex/bridge non inclusi. Clock di 125 MHz ipotizzato, da verificare a timing closure.
+
+| Blocco | Base | Funzioni implementate |
+|---|---|---|
+| SYS | 0x0000 | ID 0x270, ARM, interlock sincronizzato, fault latched/W1C |
+| RF | 0x1000 | richiesta ON/OFF, frequenza in Hz, monitor digitale esterno |
+| DC | 0x2000 | 48 staging + 48 active x16, commit atomico digitale, epoch 32 bit |
+| LASER | 0x3000 | 12 enable, 12 triple frequenza/phase/amplitude |
+| OVEN | 0x4000 | richiesta ON/OFF, codice 16 bit |
+| SPAD | 0x5000 | finestra in tick, soglia, contatore impulsi, bit, indice ione, busy/valid |
+
+DC: 38 segmenti progettuali + 4 compensatori + 6 riserve. Questa allocazione non è la trappola Gen1 originale. Tutti i codici DC si inizializzano a 32768, non equivale a una tensione fisica certificata. Commit aggiorna insieme i registri d'uscita e genera un impulso di un ciclo: la simultaneità analogica richiede ancora DAC, SPI, LDAC, calibrazione e sequenziamento. Epoch è modulo 2^32.
+
+RF/laser/oven: richieste logiche, non generazione RF, DDS o potenza reale. Il monitor RF è un ingresso digitale da un futuro ADC. I 12 DDS espongono i registri, senza SPI o controllo Urukul. Le configurazioni possono essere scritte anche a uscite spente. Nessun collegamento diretto a carichi o laser.
+
+SPAD: avvio scrivendo 1 a 0x5000 quando autorizzato e inattivo. Conta un impulso sincrono alto per ogni fronte nei successivi N tick (incluso l'ultimo); finestra default 250000 tick = 2 ms a 125 MHz. Un segnale alto per più tick conta più volte: il front-end futuro deve produrre impulsi di un tick e garantire acquisizione e CDC senza perdita. Il testbench usa impulsi ideali. Il risultato è 1 se conteggio < soglia (dark), altrimenti 0. Status 0x5018 (nuovo): bit 0 busy, bit 1 valid. Completamento automatico e impulso done di un ciclo. Durante busy, modifiche a finestra/soglia/ione e un nuovo start sono respinte. Scrivere 0 interrompe, invalida il risultato corrente e conserva l'ultimo conteggio completato (da non usare se valid=0). Disarmo o interlock abortiscono una misura in corso. Il software deve verificare valid, spegnere la luce e coordinare trasporto/shelving: nessuna automatica manipolazione dello ione.
+
+Interlock: sincronizzatore a due FF, fault memorizzato e riarmo esplicito, azzeramento delle richieste RF/laser/oven, chiusura gate. DC attive mantenute come nel modello V2.6; sicurezza reale da progettare. Latenza digitale di sincronizzazione e spegnimento, nessuna garanzia di safety: serve interlock fisico indipendente, gestione guasti e DAC/potenza disabilitabili in modo sicuro. Gli ingressi non sincronizzati, elettrici e fisici non sono ancora progettati.
+
+## Prossimi passi
+1. Compilazione HDL e regressione di `run_test.sh` in ambiente con Icarus Verilog.
+2. Sintesi del solo banco registri con Yosys e report. Per la scheda reale, Vivado con part XC7A100T-3FGG484 e vincoli appropriati; nessun bitstream in questa fase.
+3. V2.8: Ibex, OBI2Wishbone, RAM, periferiche, bus arbitration.
+4. RTIO/ARTIQ e driver fisici EEM, SPI/LDAC, DDS, monitor e SPAD CDC: integrazione successiva.
+
+## Uso Linux (gestito dall'assistente, non richiesto al committente)
+Con Icarus Verilog e Python 3 disponibili:
+    python3 tools/check_map.py
+    ./run_test.sh
+Per sintesi di stima del sottoblocco, con Yosys:
+    ./synth_yosys.sh
+Il testbench verifica permessi, 48 DC, 12 DDS, fault/riarmo, esatta finestra SPAD abbreviata, 12 misure con pattern noto. Non misura fedeltà ottica o quantistica.
+
+## GitHub Actions
+Repository didattico indipendente, non affiliato a neQxt. CI remota su Ubuntu:
+`V2.7 Icarus regression` esegue il testbench, `V2.7 Artix-7 peripheral synthesis`
+sintetizza esclusivamente le periferiche. Risultati nell'area Actions e negli
+artifacts; SOP, CPU Ibex e RTIO non sono ancora integrati. Verilator per V2.8,
+Vivado fisico per la successiva implementazione Kasli. Il repository IC Design
+Studio rimane separato.

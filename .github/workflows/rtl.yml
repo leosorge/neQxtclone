@@ -1,0 +1,63 @@
+name: neQxtclone RTL CI
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'rtl/**'
+      - 'tb/**'
+      - 'docs/registers.csv'
+      - 'tools/**'
+      - '*.sh'
+      - '.github/workflows/rtl.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  icarus:
+    name: V2.7 Icarus regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Icarus
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends iverilog
+          iverilog -V
+      - name: Check address map
+        run: python3 tools/check_map.py
+      - name: Compile and simulate
+        run: bash run_test.sh
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: icarus-logs
+          path: build/
+          if-no-files-found: warn
+          retention-days: 7
+  yosys:
+    name: V2.7 Artix-7 peripheral synthesis
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Yosys
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends yosys
+          yosys -V
+      - name: Synthesize peripheral bank (not full SoC)
+        run: bash synth_yosys.sh
+      - name: Upload synthesis evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yosys-artix7
+          path: build/
+          if-no-files-found: warn
+          retention-days: 7

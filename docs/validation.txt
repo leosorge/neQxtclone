@@ -1,0 +1,8 @@
+neQxt V2.7 — verifica effettiva
+PASS: confronto statico indirizzi decoder RTL vs CSV, 151/151
+PASS: regressione Python V2.6, 25/25 (riferimento, NON test RTL)
+PASS: controllo sintassi shell dei due script
+NOT RUN: compilazione SystemVerilog e testbench (iverilog/vvp assenti)
+NOT RUN: sintesi Artix-7 (Yosys assente)
+NOT RUN: verifica timing, place-and-route, hardware
+Tentativo apt-get download: package non trovato. Installazione: lock/privilegi non disponibili.
