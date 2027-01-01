@@ -1,9 +1,9 @@
 // Experimental simulation SoC. Not a Kasli implementation or hardware safety controller.
 // 64 KiB local RAM, Ibex direct instruction port, data via OBI-Wishbone.
-// 0x0000..0x5fff: unchanged V2.7 peripheral bank. 0x6000: simulation mailbox only.
+// 0x0000..0x5fff: unchanged V2.7 peripheral bank. 0x6000: simulation sim_mailbox only.
 module neqxt_soc(
  input logic clk,rst,interlock_ok,spad_pulse,
- output logic [31:0] mailbox, transactions, errors,
+ output logic [31:0] sim_mailbox, transactions, errors,
  output wire rf_enable, oven_enable, spad_gate,
  output wire [11:0] laser_mask,
  output wire [15:0] dc0,
@@ -43,7 +43,7 @@ module neqxt_soc(
  // RAM Wishbone slave: synchronous data port, byte writes and one ACK.
  integer k;
  always_ff @(posedge clk) begin
-   if(rst) begin ram_ack<=0; ram_rdata<=0; mailbox<=0; transactions<=0; errors<=0; end
+   if(rst) begin ram_ack<=0; ram_rdata<=0; sim_mailbox<=0; transactions<=0; errors<=0; end
    else begin
      ram_ack<=0;
      if(transfer && ram_selected && !ram_ack) begin
@@ -53,7 +53,7 @@ module neqxt_soc(
      if(transfer && (ack||err)) begin
        transactions<=transactions+1;
        if(err) errors<=errors+1;
-       if(ack && mailbox_selected && we) mailbox<=wdata;
+       if(ack && mailbox_selected && we) sim_mailbox<=wdata;
      end
    end
  end
@@ -62,7 +62,7 @@ module neqxt_soc(
    if(transfer) begin
      if(peripheral_selected) begin ack=p_ack;err=p_err;rdata=p_rdata;end
      else if(ram_selected) begin ack=ram_ack;rdata=ram_rdata;end
-     else if(mailbox_selected) begin ack=1;rdata=mailbox;end
+     else if(mailbox_selected) begin ack=1;rdata=sim_mailbox;end
      else err=1;
    end
  end
