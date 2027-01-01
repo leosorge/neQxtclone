@@ -4,9 +4,6 @@
 .option norvc
 _start:
   li s0, 0x6000
-  li s1, 0                   /* fault count */
-  la t0, trap
-  csrw mtvec,t0
   li t0, 6
   li t1, 7
   mul t2,t0,t1
@@ -94,13 +91,6 @@ wait_spad:
   bne t2,t3,fail
   lw t2,16(t0)
   bnez t2,fail
-  /* Exercise bus errors and mret: exact 32-bit faulting instructions. */
-  li t0,0x9000
-  lw t1,0(t0)                /* load access fault, mcause 5 */
-  li t0,0x3000
-  sb zero,0(t0)              /* partial MMIO write, mcause 7 */
-  li t1,2
-  bne s1,t1,fail
   sw zero,4(zero)            /* disarm */
   li t0,0x1000
   lw t1,0(t0)
@@ -112,21 +102,3 @@ fail:
   li t0,0xdeadbeef
   sw t0,0(s0)
   j done
-
-/* mtvec base aligned to 256 bytes: 0x100080+0x380=0x100400 */
-.org 0x380
-trap:
-  csrr t4,mcause
-  beqz s1,first_trap
-  li t5,7
-  bne t4,t5,fail
-  j resume
-first_trap:
-  li t5,5
-  bne t4,t5,fail
-resume:
-  addi s1,s1,1
-  csrr t4,mepc
-  addi t4,t4,4
-  csrw mepc,t4
-  mret

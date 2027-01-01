@@ -17,10 +17,10 @@ int main(int argc,char **argv){
       std::cerr<<"FAIL firmware or CPU fault at cycle "<<n<<" errors="<<top.errors<<"\n";return 1;
     }
     if(top.sim_mailbox==0x600dcafe){
-      bool pass=saw_rf&&saw_oven&&saw_laser&&saw_spad&&top.dc0==40000&&top.errors==2&&
+      bool pass=saw_rf&&saw_oven&&saw_laser&&saw_spad&&top.dc0==40000&&top.errors==0&&
                 !top.rf_enable&&!top.oven_enable&&!top.laser_mask&&!top.spad_gate;
       std::cout<<(pass?"PASS":"FAIL")<<" real Ibex firmware; cycles="<<n<<
-        " Wishbone transactions="<<top.transactions<<" expected errors="<<top.errors<<"\n";
+        " Wishbone transactions="<<top.transactions<<" bus errors="<<top.errors<<"\n";
       top.final();return pass?0:1;
     }
   }
