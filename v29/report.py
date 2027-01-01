@@ -17,3 +17,5 @@ out="\n".join(lines)+"\n"
 Path("resources.txt").write_text(out)
 Path("resources.json").write_text(json.dumps({"resources":[dict(resource=k,used=n,capacity=t,nominal_remaining=t-n) for k,n,t in rows],"cell_types":dict(c)},indent=2))
 print(out)
+
+assert bram >= 15, "64 KiB RAM was not inferred into sufficient block RAM"

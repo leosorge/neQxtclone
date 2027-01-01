@@ -18,3 +18,7 @@ declares the unused no-scramble lint reduction with a variable initializer
 referencing input nets. Elaboration rejects this; the export converts it to a
 wire declaration. It has no functional consumers. The pinned checkout and
 V2.8 simulation remain unchanged.
+First successful mapping exposed 4096 RAM128X1D distributed-memory primitives
+and no BRAM. The updated synthesis view explicitly registers both synchronous
+memory reads without reset/mux on the RAM output, retaining the original
+valid/err protocol (invalid data is don't-care), and requires BRAM inference.
