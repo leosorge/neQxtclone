@@ -1,0 +1,60 @@
+name: V2.10 upstream ARTIQ RTIO integration
+on:
+  push:
+    branches: [main]
+    paths: ['v210/**', 'neqxt_soc_v210.core', '.github/workflows/rtio210.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rtio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - uses: YosysHQ/setup-oss-cad-suite@v4
+        with:
+          github-token: ${{ github.token }}
+          version: "2027-01-01"
+      - name: Fetch pinned sources and tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends binutils-riscv64-unknown-elf verilator make g++
+          fetch() { git init "$RUNNER_TEMP/$1"; git -C "$RUNNER_TEMP/$1" remote add origin "https://github.com/$2.git"; git -C "$RUNNER_TEMP/$1" fetch --depth 1 origin "$3"; git -C "$RUNNER_TEMP/$1" checkout --detach FETCH_HEAD; test "$(git -C "$RUNNER_TEMP/$1" rev-parse HEAD)" = "$3"; }
+          fetch ibex lowRISC/ibex 8dab66b514ab57f9705cfbaaf70d272fa27c58cc
+          fetch artiq m-labs/artiq 7d7b85f377e0c172ae3496f0c03cfb6cb85ba022
+          fetch migen m-labs/migen e19524c963a8342952840983047557707fbe0b6a
+          fetch misoc m-labs/misoc 98227d90be73ead8b797eca74da7c58d0c18f378
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check fusesoc==2.4.3 mako pyyaml packaging hjson typeguard==2.13.3 portalocker pydantic svg.py typing-utils pathlib3x colorama jinja2
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+          echo "PYTHONPATH=$RUNNER_TEMP/migen:$RUNNER_TEMP/misoc:$RUNNER_TEMP/artiq" >> "$GITHUB_ENV"
+      - name: Generate and simulate integrated RTIO SoC
+        run: bash v210/run.sh "$RUNNER_TEMP/ibex"
+      - name: Map V2.10 to Artix-7 primitives
+        run: |
+          python3 v210/synth.py
+          cp build/firmware210/firmware.hex build/v210/
+          cd build/v210
+          yosys -Q -l synthesis.log -s synth.ys
+          python3 ../../v210/report.py
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtio210-evidence
+          path: |
+            build/ibex210-*.log
+            build/firmware210/smoke.dis
+            build/v210/*.v
+            build/v210/*.sv
+            build/v210/*.log
+            build/v210/resources.txt
+            build/v210/mapped.json
+          if-no-files-found: warn
+          retention-days: 7
