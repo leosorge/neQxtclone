@@ -1,0 +1,13 @@
+port,board,role,status
+0,Urukul 4410,RF DDS (1 used of 4),proposed single-EEM
+1,Urukul 4410,Laser DDS 0-3,proposed single-EEM
+2,Urukul 4410,Laser DDS 4-7,proposed single-EEM
+3,Urukul 4410,Laser DDS 8-11,proposed single-EEM
+4,DAC81416 custom board,DC0-15 SPI and LDAC,proposed custom adapter
+5,DAC81416 custom board,DC16-31 SPI and LDAC,proposed custom adapter
+6,DAC81416 custom board,DC32-47 SPI and LDAC,proposed custom adapter
+7,Sampler 5108,RF/laser monitor,proposed standalone
+8,Custom oven adapter,Current regulation command and status,proposed
+9,TTL EEM,Conditioned Hamamatsu SPAD output,proposed
+10,Reserved,Future synchronization or interlock status,unassigned
+11,Reserved,Future synchronization or interlock status,unassigned

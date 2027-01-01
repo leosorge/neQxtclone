@@ -1,0 +1,44 @@
+name: V2.21 digital board interfaces
+on:
+  push:
+    branches: [main]
+    paths: ['v221/**', '.github/workflows/interfaces221.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  adapters:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: YosysHQ/setup-oss-cad-suite@v4
+        with:
+          github-token: ${{ github.token }}
+          version: "2027-01-01"
+      - name: Icarus and Verilator RTL tests
+        run: |
+          set -o pipefail
+          mkdir -p build/v221
+          for top in test test_bank; do
+            iverilog -g2012 -s "$top" -o build/v221/"$top" v221/interfaces.sv rtl/neqxt_peripherals.sv v221/"$top".sv
+            vvp build/v221/"$top" | tee build/v221/"$top"-icarus.log
+            verilator --binary --timing -Wno-fatal --top-module "$top" --Mdir build/v221/obj_"$top" v221/interfaces.sv rtl/neqxt_peripherals.sv v221/"$top".sv > build/v221/"$top"-compile.log 2>&1
+            build/v221/obj_"$top"/V"$top" | tee build/v221/"$top"-verilator.log
+          done
+      - name: Adapter only xc7 synthesis
+        run: |
+          yosys -Q -l build/v221/synthesis.log -p 'read_verilog -sv v221/interfaces.sv; hierarchy -check -top adapter221; synth_xilinx -family xc7 -top adapter221 -flatten -noiopad -noclkbuf; check -assert; stat; write_json build/v221/mapped.json'
+          python v221/resources.py
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v221-interface-evidence
+          path: |
+            build/v221/*.log
+            build/v221/resources.json
+            build/v221/mapped.json
+          retention-days: 7
