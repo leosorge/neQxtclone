@@ -85,3 +85,7 @@ DDR3/network, EEM hardware or place-and-route in the estimate.
 
 ### V2.11 — FreeRTOS on Ibex
 [Run 53151296969](https://github.com/leosorge/neQxtclone/actions/runs/53151296969) passed actual FreeRTOS V11.1.0 RV32IMC on unchanged V2.10 RTL. Three tasks + idle, static queue, four timer IRQs, external IRQ, five ARTIQ RTIO events, SPAD; 597766 cycles, 100955 transactions, zero bus errors. Text/data/BSS: 6960/12/6768 bytes. See [V2.11 results](docs/v211-results.md). MicroPython and physical FPGA implementation remain pending.
+
+
+### V2.12 — MicroPython on FreeRTOS and Ibex
+[Run 53152908306](https://github.com/leosorge/neQxtclone/actions/runs/53152908306) passed upstream MicroPython v1.26.1 on native Ibex RTL with FreeRTOS. 2,676,877 cycles, 387,170 transactions, zero bus errors; 18 timer IRQ edges; five RTIO events. Firmware text/data/BSS 138524/12/72784 bytes in 256 KiB local RAM. See [V2.12 results](docs/v212-results.md) for precise limitations and reproduction.

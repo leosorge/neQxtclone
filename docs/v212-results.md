@@ -1,0 +1,10 @@
+# V2.12 – MicroPython on FreeRTOS and Ibex
+
+Validated 2027-01-01 on GitHub Actions: [run 53152908306](https://github.com/leosorge/neQxtclone/actions/runs/53152908306), [artifact 18406583256](https://github.com/leosorge/neQxtclone/actions/runs/53152908306/artifacts/18406583256). Tested commit 75c792b5f601504501df7fc7de935c55669f0305.
+
+- Actual upstream MicroPython v1.26.1, commit 647c8b96cae7e202c7a020395b7cfe65e5b8ce04, embedded in native RV32IMC ELF with FreeRTOS V11.1.0; compiler GCC 13.2, picolibc. A single statically allocated MicroPython task runs after the V2.11 regression; the interpreter does not run on the host.
+- Source is parsed and compiled to bytecode at runtime, then executed by the VM. Python reads 48 DC codes (40000–40047) through a bounded C API, computes sum 1921128, runs GC, catches ValueError on DC index 48, waits two FreeRTOS ticks, returns a result and prints to the port's output-count sink. No external serial REPL or physical actuator write API yet.
+- 2,676,877 simulated cycles, 387,170 transactions, zero bus errors, 18 timer IRQ edges, external IRQ regression, 5 RTIO events at 381117, 381197, 381277, 381357, 381437. Legacy RF/DC/laser/oven/SPAD test passed.
+- RAM expanded from 64 KiB to 256 KiB (0x00100000–0x0013ffff); code/text 138524 bytes (includes read-only sections), data 12, BSS 72784 (includes 48 KiB GC heap and 16 KiB interpreter task stack), total 211320 bytes = 80.61%. Nominal remaining 50824 bytes; less 2048-byte startup stack reservation = 48776 bytes, subject to linker alignment. No heap outside the configured MicroPython GC arena.
+- Nominal memory estimate 64 BRAM36 instead of 16 based on previous mapping: 71/135 BRAM36 remain if mapped similarly. No V2.12 synthesis or timing closure yet; LUT/FF/DSP estimates of V2.10 cannot be represented as newly measured. ELF linker RWX segment warning remains (unprotected bare-metal memory).
+- First run failed linkage because picolibc assert tried to access stderr; second run linked but exposed C null-pointer MMIO optimization; both fixed. Third run passed. No hardware flashed.
