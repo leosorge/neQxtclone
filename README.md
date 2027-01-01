@@ -76,3 +76,6 @@ passed: 5,849 logic LUTs, 5,100 FF/latches, 16 RAMB36E1, 1 DSP48E1.
 See [V2.9 results](docs/v29-results.md) for capacity and limitations.
 64 KiB local RAM maps to block RAM rather than LUTRAM; no ARTIQ/RTIO,
 DDR3/network, EEM hardware or place-and-route in the estimate.
+
+### V2.8.1 — traps, IRQ and BRAM regression
+[Verilator run 53147684084](https://github.com/leosorge/neQxtclone/actions/runs/53147684084) passed: 1,529 cycles, 133 Wishbone transactions, two intentional access errors; four synchronous traps and timer, software and external machine interrupts. The explicit reset transition fixes the original CSR problem; pinned Ibex requires Smrnmi NMIE (CSR 0x744 bit 3) enabled before IRQs. V2.9 BRAM-compatible RAM runs the full regression. This is not yet a FreeRTOS port.
