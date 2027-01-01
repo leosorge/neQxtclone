@@ -1,0 +1,69 @@
+name: V2.24.1 FPGA resource optimization
+on:
+  push:
+    branches: [main]
+    paths: ['v241/**', '.github/workflows/interfaces241.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  drivers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - uses: YosysHQ/setup-oss-cad-suite@v4
+        with:
+          github-token: ${{ github.token }}
+          version: "2027-01-01"
+      - name: Fetch pinned sources and tools
+        run: |
+          fetch() { git init "$RUNNER_TEMP/$1"; git -C "$RUNNER_TEMP/$1" remote add origin "https://github.com/$2.git"; git -C "$RUNNER_TEMP/$1" fetch --depth 1 origin "$3"; git -C "$RUNNER_TEMP/$1" checkout --detach FETCH_HEAD; test "$(git -C "$RUNNER_TEMP/$1" rev-parse HEAD)" = "$3"; }
+          fetch artiq m-labs/artiq 7d7b85f377e0c172ae3496f0c03cfb6cb85ba022
+          fetch migen m-labs/migen e19524c963a8342952840983047557707fbe0b6a
+          fetch misoc m-labs/misoc 98227d90be73ead8b797eca74da7c58d0c18f378
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check fusesoc==2.4.3 mako pyyaml packaging hjson typeguard==2.13.3 portalocker pydantic svg.py typing-utils pathlib3x colorama jinja2
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+          echo "PYTHONPATH=$RUNNER_TEMP/migen:$RUNNER_TEMP/misoc:$RUNNER_TEMP/artiq" >> "$GITHUB_ENV"
+      - name: Generate upstream scheduler and run full regressions
+        run: |
+          set -o pipefail
+          mkdir -p build/v241
+          python v210/generate.py
+          BASE="build/v210/rtio_sched.v v210/mmio.sv v221/interfaces.sv v222/dc_ttl.sv v223/drivers.sv"
+          NEW="$BASE v241/dc.sv v241/spi.sv v241/maintain.sv v241/dispatch.sv"
+          iverilog -g2012 -s test241 -o build/v241/test $NEW v241/test.sv
+          vvp build/v241/test | tee build/v241/icarus.log
+          iverilog -g2012 -DBLOCK_RAM -s test241 -o build/v241/testblock $NEW v241/test.sv
+          vvp build/v241/testblock | tee build/v241/icarus_block.log
+          iverilog -g2012 -s testdc241 -o build/v241/testdc v222/dc_ttl.sv v241/dc.sv v241/testdc.sv
+          vvp build/v241/testdc | tee build/v241/icarus_dc.log
+          verilator --binary --timing -Wno-fatal --top-module test241 --Mdir build/v241/obj $NEW v241/test.sv > build/v241/compile.log 2>&1
+          build/v241/obj/Vtest241 | tee build/v241/verilator.log
+          verilator --binary --timing -Wno-fatal --top-module testdc241 --Mdir build/v241/objdc v222/dc_ttl.sv v241/dc.sv v241/testdc.sv > build/v241/compile_dc.log 2>&1
+          build/v241/objdc/Vtestdc241 | tee build/v241/verilator_dc.log
+      - name: Compare baseline and both RAM choices on XC7
+        run: |
+          set -o pipefail
+          BASE="build/v210/rtio_sched.v v210/mmio.sv v221/interfaces.sv v222/dc_ttl.sv v223/drivers.sv"
+          NEW="$BASE v241/dc.sv v241/spi.sv v241/maintain.sv v241/dispatch.sv"
+          yosys -Q -l build/v241/baseline.log -p "read_verilog -sv $BASE v224/urukul.sv v224/dispatch.sv; hierarchy -check -top rtio224; synth_xilinx -family xc7 -top rtio224 -flatten -noiopad -noclkbuf; check -assert; stat; write_json build/v241/baseline.json"
+          yosys -Q -l build/v241/distributed.log -p "read_verilog -sv $NEW; hierarchy -check -top rtio241; synth_xilinx -family xc7 -top rtio241 -flatten -noiopad -noclkbuf; check -assert; stat; write_json build/v241/distributed.json"
+          yosys -Q -l build/v241/block.log -p "read_verilog -sv $NEW; chparam -set RAM_STYLE \"block\" rtio241; hierarchy -check -top rtio241; synth_xilinx -family xc7 -top rtio241 -flatten -noiopad -noclkbuf; check -assert; stat; write_json build/v241/block.json"
+          python v241/resources.py
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v241-evidence
+          path: |
+            build/v241/*.log
+            build/v241/resources.json
+            build/v241/*.json
+          retention-days: 7
