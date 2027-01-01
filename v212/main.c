@@ -50,7 +50,9 @@ static void submit(uint32_t ts,uint32_t addr,uint32_t data) {
 }
 static void control(void *arg) {
     (void)arg;
-    configASSERT(MM(0)==0x270);
+    uint32_t id;
+    __asm volatile("lw %0,0(zero)" : "=r"(id) :: "memory");
+    configASSERT(id==0x270);
     MM(4)=1; MM(0x1000)=1;
     for(unsigned i=0;i<48;i++) MM(0x2100+4*i)=40000+i;
     MM(0x2000)=1;
