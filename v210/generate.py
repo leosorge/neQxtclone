@@ -60,4 +60,15 @@ d=RTIO()
 ios={d.cd_sys.clk,d.cd_sys.rst,d.cmd,d.timestamp,d.payload,d.timeout,d.now,d.o_status,d.i_status,d.i_data,d.i_timestamp,d.event_stb,d.event_data,d.input_stb,d.input_data,d.async_error}
 p=Path("build/v210/rtio_sched.v")
 p.parent.mkdir(parents=True,exist_ok=True)
-p.write_text(str(verilog.convert(d,ios=ios,name="rtio_sched")))
+# Migen's string representation also appends non-Verilog init files.
+# Inline exact generated memory initializers to make sim/synth portable.
+import re
+conv=verilog.convert(d,ios=ios,name="rtio_sched")
+rtl=conv.main_source
+for filename, data in conv.data_files.items():
+    pattern=r'\$readmemh\("'+re.escape(filename)+r'",\s*(\w+)\);'
+    def init(m):
+        return "\n".join(f"{m.group(1)}[{i}] = 'h{word};" for i,word in enumerate(data.splitlines()) if word.strip())
+    rtl,n=re.subn(pattern,init,rtl)
+    assert n==1,filename
+p.write_text(rtl)
