@@ -1,0 +1,45 @@
+name: V2.8 Ibex integration
+on:
+  push:
+    branches: [main]
+    paths: ['v28/**', 'neqxt_soc.core', 'rtl/**', '.github/workflows/ibex.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ibex-verilator:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Verilator and RV32 assembler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends verilator binutils-riscv64-unknown-elf python3-venv make g++
+          verilator --version
+      - name: Fetch pinned upstream Ibex and FuseSoC
+        run: |
+          git init "$RUNNER_TEMP/ibex"
+          git -C "$RUNNER_TEMP/ibex" remote add origin https://github.com/lowRISC/ibex.git
+          git -C "$RUNNER_TEMP/ibex" fetch --depth 1 origin 8dab66b514ab57f9705cfbaaf70d272fa27c58cc
+          git -C "$RUNNER_TEMP/ibex" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/ibex" rev-parse HEAD)" = 8dab66b514ab57f9705cfbaaf70d272fa27c58cc
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check fusesoc==2.4.3 mako pyyaml packaging hjson typeguard==2.13.3 portalocker pydantic svg.py typing-utils pathlib3x
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: Execute actual Ibex RTL firmware
+        run: bash v28/run_ibex.sh "$RUNNER_TEMP/ibex"
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ibex-evidence
+          path: |
+            build/ibex-build.log
+            build/ibex-sim.log
+            build/firmware/smoke.dis
+            build/firmware/smoke.elf
+          if-no-files-found: warn
+          retention-days: 7

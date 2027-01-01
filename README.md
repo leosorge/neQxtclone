@@ -51,3 +51,8 @@ sintetizza esclusivamente le periferiche. Risultati nell'area Actions e negli
 artifacts; SOP, CPU Ibex e RTIO non sono ancora integrati. Verilator per V2.8,
 Vivado fisico per la successiva implementazione Kasli. Il repository IC Design
 Studio rimane separato.
+
+## Current status
+V2.7 passed Icarus (890 assertions) and Yosys Artix-7 peripheral synthesis in
+[run 53127906928](https://github.com/leosorge/neQxtclone/actions/runs/53127906928).
+See docs/validation.txt. V2.8 is the Ibex integration experiment; see v28/README.md.

@@ -1,8 +1,8 @@
-neQxt V2.7 — verifica effettiva
-PASS: confronto statico indirizzi decoder RTL vs CSV, 151/151
-PASS: regressione Python V2.6, 25/25 (riferimento, NON test RTL)
-PASS: controllo sintassi shell dei due script
-NOT RUN: compilazione SystemVerilog e testbench (iverilog/vvp assenti)
-NOT RUN: sintesi Artix-7 (Yosys assente)
-NOT RUN: verifica timing, place-and-route, hardware
-Tentativo apt-get download: package non trovato. Installazione: lock/privilegi non disponibili.
+V2.7 — verified on GitHub Actions, run 53127906928 (commit 2cffc5dc0591e294ea3e59c16e03b7ee902e10b1).
+PASS: Icarus Verilog 12.0, 890 assertions, 405 Wishbone transactions, pattern 011010010110.
+PASS: 151/151 static address coverage.
+PASS: Yosys 0.33 synth_xilinx xc7 -noiopad; check reports 0 problems.
+LUT1/2/3/4/5/6 = 2/185/180/104/153/1056 (1680 total).
+FDRE/FDSE = 2971/114 (3085 total). Estimated LCs 1493, no BRAM or DSP.
+Peripheral bank only; not full FPGA SoC, timing, P&R or hardware qualification.
+https://github.com/leosorge/neQxtclone/actions/runs/53127906928
