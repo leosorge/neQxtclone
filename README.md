@@ -89,3 +89,7 @@ DDR3/network, EEM hardware or place-and-route in the estimate.
 
 ### V2.12 — MicroPython on FreeRTOS and Ibex
 [Run 53152908306](https://github.com/leosorge/neQxtclone/actions/runs/53152908306) passed upstream MicroPython v1.26.1 on native Ibex RTL with FreeRTOS. 2,676,877 cycles, 387,170 transactions, zero bus errors; 18 timer IRQ edges; five RTIO events. Firmware text/data/BSS 138524/12/72784 bytes in 256 KiB local RAM. See [V2.12 results](docs/v212-results.md) for precise limitations and reproduction.
+
+
+### V2.13 — MicroPython five-module API + new Artix-7 synthesis
+[Run 53153761100](https://github.com/leosorge/neQxtclone/actions/runs/53153761100) passed the actual interpreter/RTOS, five-module API, RTIO sequencing and interlock regression plus full prototype XC7 logical synthesis. 9,745,422 cycles, 1,397,130 transactions, zero bus errors. Used 7,204 LUT equivalents, 6,530 FF/latch, 64 BRAM36 and 1 DSP; 215,868 bytes firmware. See [V2.13 report](docs/v213-results.md).
