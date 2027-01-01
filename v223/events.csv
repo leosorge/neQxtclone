@@ -1,0 +1,9 @@
+address,operation,data
+0x9000,DC preload,0
+0x9004,DC arm,offset ticks from dispatch TSC >=2
+0x9010,DDS profile0,channel 0..12
+0x9014,Urukul IO_UPDATE,board 0..3
+0x9018,laser candidate mask,12-bit mask committed channels only
+0x9020,Sampler acquisition,0
+0x9024,oven candidate request,0 or 1
+0x9028,SPAD window,ion ID [31:28] and duration cycles [27:0]
