@@ -17,6 +17,7 @@ jobs:
       - uses: YosysHQ/setup-oss-cad-suite@v4
         with:
           github-token: ${{ github.token }}
+          version: "2027-01-01"
       - name: Fetch pinned Ibex and FuseSoC
         run: |
           sudo apt-get update

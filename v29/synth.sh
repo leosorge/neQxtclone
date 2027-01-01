@@ -20,5 +20,5 @@ fusesoc --cores-root="$IBEX_PATH" --cores-root="$ROOT" run --target=sim --setup 
 python3 v29/synth_script.py
 cd build/v29
 yosys -V
-yosys -m slang -Q -l synthesis.log -s synth.ys
+yosys -Q -l synthesis.log -s synth.ys
 python3 "$ROOT/v29/report.py"
