@@ -42,7 +42,7 @@ module rtio241 #(parameter TICKS_US=125, HALF=16, LOCK_TRIES=100, RAM_STYLE="dis
  wire remote_ack,remote_err;wire [31:0] remote_data;
  assign ack=local_sel?local_ack:remote_ack;
  assign err=local_sel?(cyc&&stb&&!rst&&!local_legal):remote_err;
- assign rdata=local_sel?(addr==32'h9108?{16'b0,stage_valid}:addr==32'h910c?{30'b0,low_valid,stage_ready}:32'b0):remote_data;
+ assign rdata=local_sel?(addr==32'h9108 ?{16'b0,stage_valid}:addr==32'h910c ?{30'b0,low_valid,stage_ready}:32'b0):remote_data;
  always @(posedge clk)if(rst)begin stage_low<=0;low_valid<=0;end
  else if(local_ack&&we)begin if(addr==32'h9100)begin stage_low<=wdata;low_valid<=1;end
  else low_valid<=0;end
