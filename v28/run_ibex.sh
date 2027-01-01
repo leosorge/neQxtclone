@@ -8,6 +8,7 @@ riscv64-unknown-elf-as -march=rv32imc_zicsr -mabi=ilp32 -o build/firmware/smoke.
 riscv64-unknown-elf-ld -m elf32lriscv -Ttext=0x100080 --no-relax -o build/firmware/smoke.elf build/firmware/smoke.o
 riscv64-unknown-elf-objcopy -O binary -j .text build/firmware/smoke.elf build/firmware/smoke.bin
 riscv64-unknown-elf-objdump -d build/firmware/smoke.elf > build/firmware/smoke.dis
+head -45 build/firmware/smoke.dis
 python3 - <<'PY'
 from pathlib import Path
 p=Path("build/firmware")
@@ -20,4 +21,4 @@ fusesoc --cores-root="$IBEX_PATH" --cores-root="$ROOT" run --target=sim --setup 
 exe="$(find "$ROOT/build/ibex" -type f -name Vneqxt_soc -perm -u+x -print -quit)"
 test -n "$exe"
 cd "$ROOT/build/firmware"
-"$exe" | tee "$ROOT/build/ibex-sim.log"
+"$exe" 2>&1 | tee "$ROOT/build/ibex-sim.log"

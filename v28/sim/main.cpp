@@ -11,6 +11,7 @@ int main(int argc,char **argv){
   bool saw_rf=false,saw_oven=false,saw_laser=false,saw_spad=false;
   for(unsigned n=0;n<100000;n++){
     tick(n);
+    if(n<32 || top.cpu_fault) std::cerr<<"trace "<<std::dec<<n<<" flags="<<unsigned(top.dbg_flags)<<" addr="<<std::hex<<top.dbg_i_addr<<" data="<<top.dbg_i_data<<" pc="<<top.dbg_pc<<" epc="<<top.dbg_exception_pc<<std::dec<<"\n";
     saw_rf|=top.rf_enable;saw_oven|=top.oven_enable;saw_laser|=(top.laser_mask==0xfff);saw_spad|=top.spad_gate;
     if(top.cpu_fault || top.sim_mailbox==0xdeadbeef){
       std::cerr<<"FAIL firmware or CPU fault at cycle "<<n<<" errors="<<top.errors<<"\n";return 1;

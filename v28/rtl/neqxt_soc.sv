@@ -7,7 +7,9 @@ module neqxt_soc(
  output wire rf_enable, oven_enable, spad_gate,
  output wire [11:0] laser_mask,
  output wire [15:0] dc0,
- output wire cpu_fault
+ output wire cpu_fault,
+ output wire [31:0] dbg_i_addr,dbg_i_data,dbg_pc,dbg_exception_pc,
+ output wire [5:0] dbg_flags
 );
  localparam logic [31:0] RAM_BASE=32'h00100000;
  logic [31:0] ram[0:16383];
@@ -28,6 +30,10 @@ module neqxt_soc(
  wire transfer=cyc&&stb;
  wire [767:0] dc_codes;
  wire double_fault,major_internal,major_bus;
+ ibex_pkg::crash_dump_t cpu_dump;
+ assign dbg_i_addr=i_addr; assign dbg_i_data=i_data;
+ assign dbg_pc=cpu_dump.current_pc; assign dbg_exception_pc=cpu_dump.exception_pc;
+ assign dbg_flags={double_fault,major_internal,major_bus,i_valid,i_err,i_req};
  assign cpu_fault=double_fault|major_internal|major_bus;
  assign dc0=dc_codes[15:0];
  assign i_gnt=i_req&&!rst;
@@ -95,7 +101,7 @@ module neqxt_soc(
    .trvk_revbm_addr_o(),.trvk_revbm_rdata_i('0),.trvk_revbm_rdata_intg_i('0),.trvk_revbm_err_i(1'b0),
    .irq_software_i(1'b0),.irq_timer_i(1'b0),.irq_external_i(1'b0),.irq_fast_i('0),.irq_nm_i(1'b0),
    .scramble_key_valid_i(1'b0),.scramble_key_i('0),.scramble_nonce_i('0),.scramble_req_o(),
-   .debug_req_i(1'b0),.crash_dump_o(),.double_fault_seen_o(double_fault),
+   .debug_req_i(1'b0),.crash_dump_o(cpu_dump),.double_fault_seen_o(double_fault),
    .fetch_enable_i(ibex_pkg::IbexMuBiOn),.mcounteren_writable_i(ibex_pkg::IbexMuBiOn),
    .alert_minor_o(),.alert_major_internal_o(major_internal),.alert_major_bus_o(major_bus),.core_sleep_o(),
    .lockstep_cmp_en_o(),.data_req_shadow_o(),.data_we_shadow_o(),.data_be_shadow_o(),
