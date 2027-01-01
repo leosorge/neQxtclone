@@ -118,6 +118,8 @@ wait_spad:
   sw zero,12(s5)
   li t0,0x888
   csrw mie,t0
+  /* Ibex implements Smrnmi: NMIE resets to zero and gates all IRQs. */
+  csrsi 0x744,8
   csrsi mstatus,8
 wait_timer:
   beqz s2,wait_timer
