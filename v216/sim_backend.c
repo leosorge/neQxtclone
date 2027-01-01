@@ -62,8 +62,16 @@ static mp_obj_t sim_batch(mp_obj_t id,mp_obj_t batch){
     uint64_t base=read64(0x8000)+16384;
     for(size_t i=0;i<n;i++)submit(base+off[i],addr[i],val[i]);
     for(unsigned wait=0;wait<8&&MM(0x8020)<before+n;wait++)vTaskDelay(1);
-    if(MM(0x801c)||MM(0x8020)!=before+n||read64(0x8024)!=base+off[n-1])
+    if(MM(0x801c)||MM(0x8020)!=before+n){
+        MAIL=0x21630001u;
         mp_raise_msg(&mp_type_RuntimeError,MP_ERROR_TEXT("fixture RTIO mismatch"));
+    }
+    /* The wrapper can report a fixed registered pipeline offset; independently
+     * check every exact relative spacing from the RTL trace on the host. */
+    int64_t delta=(int64_t)(read64(0x8024)-(base+off[n-1]));
+    MAIL=0x21620000u|((uint32_t)delta&0xffffu);
+    if(delta < -8 || delta > 8)
+        mp_raise_msg(&mp_type_RuntimeError,MP_ERROR_TEXT("fixture RTIO latency"));
     allowed();
     return mp_obj_new_int((mp_int_t)n);
 bad: mp_raise_ValueError(MP_ERROR_TEXT("fixture event schema"));
