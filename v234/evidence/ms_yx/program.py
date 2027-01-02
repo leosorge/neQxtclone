@@ -1,0 +1,7 @@
+q = QuantumProgram(2)
+q.xx(0, 1, 2048)
+q.rx(0, 2048)
+q.ry(1, -2048)
+q.measure(0)
+q.measure(1)
+print("MS_YX_USER")

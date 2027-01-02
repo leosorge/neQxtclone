@@ -1,0 +1,5 @@
+q = QuantumProgram(2)
+q.xx(0, 1, 2048)
+q.measure(0)
+q.measure(1)
+print("MS_ZZ_USER")

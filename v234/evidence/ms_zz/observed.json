@@ -1,0 +1,293 @@
+{
+  "schema": "neqxt.v233.observed.v1",
+  "input": {
+    "source_sha256": "82c8f0f76c0968f944fac31bd0edf026f573d28e81204258df84c7cb9cb3fbca",
+    "base_sha256": "cc037fecbc3531842385f458c0d2a96420a8a04960e86573a3291e033b73fd89",
+    "image_sha256": "2ea3239548e148db2e79ec6e2231e5943276485949d022b18c826ad5b1f81e5c",
+    "slot_offset": 130620,
+    "source_bytes": 85
+  },
+  "summary": {
+    "status": "PASS",
+    "cycles": 64718298,
+    "profiles": 8,
+    "verified": 16,
+    "pulses": 3,
+    "events": 35,
+    "spad": 2,
+    "dc_rows": 16,
+    "ldac": 1,
+    "interlock_latched": 1,
+    "uart_error": 0,
+    "mailbox": "2320600d"
+  },
+  "profiles": [
+    {
+      "board": 1,
+      "channel": 0,
+      "word_hex": "0x011a000011eb7457",
+      "ftw": 300643415,
+      "phase": 0,
+      "asf": 282
+    },
+    {
+      "board": 1,
+      "channel": 1,
+      "word_hex": "0x011a000011eb95e5",
+      "ftw": 300652005,
+      "phase": 0,
+      "asf": 282
+    },
+    {
+      "board": 1,
+      "channel": 2,
+      "word_hex": "0x011a008011ecc3e3",
+      "ftw": 300729315,
+      "phase": 128,
+      "asf": 282
+    },
+    {
+      "board": 1,
+      "channel": 3,
+      "word_hex": "0x011a008011ece571",
+      "ftw": 300737905,
+      "phase": 128,
+      "asf": 282
+    },
+    {
+      "board": 1,
+      "channel": 0,
+      "word_hex": "0x00fa00000fdf3b64",
+      "ftw": 266287972,
+      "phase": 0,
+      "asf": 250
+    },
+    {
+      "board": 1,
+      "channel": 1,
+      "word_hex": "0x00fa00001020c49b",
+      "ftw": 270582939,
+      "phase": 0,
+      "asf": 250
+    },
+    {
+      "board": 1,
+      "channel": 2,
+      "word_hex": "0x00fa00000fdf3b64",
+      "ftw": 266287972,
+      "phase": 0,
+      "asf": 250
+    },
+    {
+      "board": 1,
+      "channel": 3,
+      "word_hex": "0x00fa00001020c49b",
+      "ftw": 270582939,
+      "phase": 0,
+      "asf": 250
+    }
+  ],
+  "pulses": [
+    {
+      "mask": 15,
+      "start_tick": 62376428,
+      "duration_ticks": 960
+    },
+    {
+      "mask": 3,
+      "start_tick": 63126430,
+      "duration_ticks": 160
+    },
+    {
+      "mask": 12,
+      "start_tick": 63876430,
+      "duration_ticks": 160
+    }
+  ],
+  "mail": [
+    {
+      "code": "0x23210001",
+      "cycle": 165314,
+      "events": 0
+    },
+    {
+      "code": "0x23210002",
+      "cycle": 165356,
+      "events": 0
+    },
+    {
+      "code": "0x23210011",
+      "cycle": 165384,
+      "events": 0
+    },
+    {
+      "code": "0x23210012",
+      "cycle": 165415,
+      "events": 0
+    },
+    {
+      "code": "0x23210013",
+      "cycle": 165443,
+      "events": 0
+    },
+    {
+      "code": "0x23210014",
+      "cycle": 165470,
+      "events": 0
+    },
+    {
+      "code": "0x2321600d",
+      "cycle": 165485,
+      "events": 0
+    },
+    {
+      "code": "0x226b0001",
+      "cycle": 443476,
+      "events": 0
+    },
+    {
+      "code": "0x1234",
+      "cycle": 1001504,
+      "events": 4
+    },
+    {
+      "code": "0x1235",
+      "cycle": 1001692,
+      "events": 4
+    },
+    {
+      "code": "0x22700001",
+      "cycle": 1094363,
+      "events": 4
+    },
+    {
+      "code": "0x23200001",
+      "cycle": 1228583,
+      "events": 4
+    },
+    {
+      "code": "0x23200100",
+      "cycle": 50701618,
+      "events": 4
+    },
+    {
+      "code": "0x23200101",
+      "cycle": 51441215,
+      "events": 4
+    },
+    {
+      "code": "0x23200002",
+      "cycle": 64668927,
+      "events": 35
+    },
+    {
+      "code": "0x2320600d",
+      "cycle": 64718298,
+      "events": 35
+    }
+  ],
+  "uart": "AMS_ZZ_USER\nNQ33_COUNTS (1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)\n",
+  "counts": [
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "test": "ms_zz",
+  "ion_pulses": [
+    {
+      "ion_mask": 3,
+      "start_tick": 62376428,
+      "duration_ticks": 960
+    },
+    {
+      "ion_mask": 1,
+      "start_tick": 63126430,
+      "duration_ticks": 160
+    },
+    {
+      "ion_mask": 2,
+      "start_tick": 63876430,
+      "duration_ticks": 160
+    }
+  ],
+  "readouts": [
+    {
+      "ion": 3,
+      "count": 4,
+      "tick": 870512
+    },
+    {
+      "ion": 0,
+      "count": 1,
+      "tick": 63126590
+    },
+    {
+      "ion": 1,
+      "count": 2,
+      "tick": 63876590
+    }
+  ],
+  "verified_against_fixture": true,
+  "protection": {
+    "version": "V2.32.3",
+    "status": "PASS",
+    "boot_probes": [
+      {
+        "code": "0x23210001",
+        "cycle": 165314,
+        "events": 0
+      },
+      {
+        "code": "0x23210002",
+        "cycle": 165356,
+        "events": 0
+      },
+      {
+        "code": "0x23210011",
+        "cycle": 165384,
+        "events": 0
+      },
+      {
+        "code": "0x23210012",
+        "cycle": 165415,
+        "events": 0
+      },
+      {
+        "code": "0x23210013",
+        "cycle": 165443,
+        "events": 0
+      },
+      {
+        "code": "0x23210014",
+        "cycle": 165470,
+        "events": 0
+      },
+      {
+        "code": "0x2321600d",
+        "cycle": 165485,
+        "events": 0
+      }
+    ],
+    "source_slot": {
+      "status": "PASS",
+      "start": 1179196,
+      "end": 1183304,
+      "slot_offset": 130620,
+      "source_max_bytes": 4096,
+      "permissions": "R--",
+      "base_sha256": "cc037fecbc3531842385f458c0d2a96420a8a04960e86573a3291e033b73fd89",
+      "elf_sha256": "59ad6edb2f5a5394c2d9bfd0d6da1362fca4c479910299a988bab5a2e80f47d6"
+    },
+    "simulator_sha256": "75d259454ff792b4b0f6d6f7fd00ecfd04c2801bf7a98fecbf34e09143e17874",
+    "scope": "PMP W^X, not privilege isolation or a secure sandbox"
+  }
+}

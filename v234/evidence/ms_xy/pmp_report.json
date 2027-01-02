@@ -1,0 +1,53 @@
+{
+  "version": "V2.32.3",
+  "status": "PASS",
+  "boot_probes": [
+    {
+      "code": "0x23210001",
+      "cycle": 165314,
+      "events": 0
+    },
+    {
+      "code": "0x23210002",
+      "cycle": 165356,
+      "events": 0
+    },
+    {
+      "code": "0x23210011",
+      "cycle": 165384,
+      "events": 0
+    },
+    {
+      "code": "0x23210012",
+      "cycle": 165415,
+      "events": 0
+    },
+    {
+      "code": "0x23210013",
+      "cycle": 165443,
+      "events": 0
+    },
+    {
+      "code": "0x23210014",
+      "cycle": 165470,
+      "events": 0
+    },
+    {
+      "code": "0x2321600d",
+      "cycle": 165485,
+      "events": 0
+    }
+  ],
+  "source_slot": {
+    "status": "PASS",
+    "start": 1179196,
+    "end": 1183304,
+    "slot_offset": 130620,
+    "source_max_bytes": 4096,
+    "permissions": "R--",
+    "base_sha256": "cc037fecbc3531842385f458c0d2a96420a8a04960e86573a3291e033b73fd89",
+    "elf_sha256": "59ad6edb2f5a5394c2d9bfd0d6da1362fca4c479910299a988bab5a2e80f47d6"
+  },
+  "simulator_sha256": "75d259454ff792b4b0f6d6f7fd00ecfd04c2801bf7a98fecbf34e09143e17874",
+  "scope": "PMP W^X, not privilege isolation or a secure sandbox"
+}

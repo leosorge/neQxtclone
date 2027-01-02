@@ -1,0 +1,6 @@
+q = QuantumProgram(2)
+q.ry(0, -2048)
+q.ry(1, -2048)
+q.measure(0)
+q.measure(1)
+print("PRODUCT_XX_USER")

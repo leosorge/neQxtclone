@@ -1,0 +1,8 @@
+q = QuantumProgram(2)
+q.h(0)
+q.cnot(0, 1)
+q.rx(0, 2048)
+q.rx(1, 2048)
+q.measure(0)
+q.measure(1)
+print("BELL_YY_USER")

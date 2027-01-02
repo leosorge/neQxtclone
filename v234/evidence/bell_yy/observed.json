@@ -1,0 +1,527 @@
+{
+  "schema": "neqxt.v233.observed.v1",
+  "input": {
+    "source_sha256": "1d4b8acd91bcfd59f67c26a9c17091ed5020694a5ab45a39901154d5be35179d",
+    "base_sha256": "cc037fecbc3531842385f458c0d2a96420a8a04960e86573a3291e033b73fd89",
+    "image_sha256": "a48ee3d3989b243451dc23e7b292aebedd77d5f5d71e7181443d6c41a47cfae5",
+    "slot_offset": 130620,
+    "source_bytes": 118
+  },
+  "summary": {
+    "status": "PASS",
+    "cycles": 72093297,
+    "profiles": 26,
+    "verified": 16,
+    "pulses": 12,
+    "events": 98,
+    "spad": 2,
+    "dc_rows": 16,
+    "ldac": 1,
+    "interlock_latched": 1,
+    "uart_error": 0,
+    "mailbox": "2320600d"
+  },
+  "profiles": [
+    {
+      "board": 1,
+      "channel": 0,
+      "word_hex": "0x00fa000011eb851e",
+      "ftw": 300647710,
+      "phase": 0,
+      "asf": 250
+    },
+    {
+      "board": 1,
+      "channel": 1,
+      "word_hex": "0x00fac00011eb95e5",
+      "ftw": 300652005,
+      "phase": 49152,
+      "asf": 250
+    },
+    {
+      "board": 1,
+      "channel": 2,
+      "word_hex": "0x00fc000011ecd4aa",
+      "ftw": 300733610,
+      "phase": 0,
+      "asf": 252
+    },
+    {
+      "board": 1,
+      "channel": 3,
+      "word_hex": "0x00fcc08011ece571",
+      "ftw": 300737905,
+      "phase": 49280,
+      "asf": 252
+    },
+    {
+      "board": 1,
+      "channel": 0,
+      "word_hex": "0x00fa000011eb851e",
+      "ftw": 300647710,
+      "phase": 0,
+      "asf": 250
+    },
+    {
+      "board": 1,
+      "channel": 1,
+      "word_hex": "0x00fa400011eb95e5",
+      "ftw": 300652005,
+      "phase": 16384,
+      "asf": 250
+    },
+    {
+      "board": 1,
+      "channel": 2,
+      "word_hex": "0x00fc000011ecd4aa",
+      "ftw": 300733610,
+      "phase": 0,
+      "asf": 252
+    },
+    {
+      "board": 1,
+      "channel": 3,
+      "word_hex": "0x00fc408011ece571",
+      "ftw": 300737905,
+      "phase": 16512,
+      "asf": 252
+    },
+    {
+      "board": 1,
+      "channel": 0,
+      "word_hex": "0x011a000011eb7457",
+      "ftw": 300643415,
+      "phase": 0,
+      "asf": 282
+    },
+    {
+      "board": 1,
+      "channel": 1,
+      "word_hex": "0x011a000011eb95e5",
+      "ftw": 300652005,
+      "phase": 0,
+      "asf": 282
+    },
+    {
+      "board": 1,
+      "channel": 2,
+      "word_hex": "0x011a808011ecc3e3",
+      "ftw": 300729315,
+      "phase": 32896,
+      "asf": 282
+    },
+    {
+      "board": 1,
+      "channel": 3,
+      "word_hex": "0x011a808011ece571",
+      "ftw": 300737905,
+      "phase": 32896,
+      "asf": 282
+    },
+    {
+      "board": 1,
+      "channel": 0,
+      "word_hex": "0x00fa000011eb851e",
+      "ftw": 300647710,
+      "phase": 0,
+      "asf": 250
+    },
+    {
+      "board": 1,
+      "channel": 1,
+      "word_hex": "0x00fac00011eb95e5",
+      "ftw": 300652005,
+      "phase": 49152,
+      "asf": 250
+    },
+    {
+      "board": 1,
+      "channel": 2,
+      "word_hex": "0x00fc000011ecd4aa",
+      "ftw": 300733610,
+      "phase": 0,
+      "asf": 252
+    },
+    {
+      "board": 1,
+      "channel": 3,
+      "word_hex": "0x00fcc08011ece571",
+      "ftw": 300737905,
+      "phase": 49280,
+      "asf": 252
+    },
+    {
+      "board": 1,
+      "channel": 2,
+      "word_hex": "0x00fc000011ecd4aa",
+      "ftw": 300733610,
+      "phase": 0,
+      "asf": 252
+    },
+    {
+      "board": 1,
+      "channel": 3,
+      "word_hex": "0x00fc008011ece571",
+      "ftw": 300737905,
+      "phase": 128,
+      "asf": 252
+    },
+    {
+      "board": 1,
+      "channel": 0,
+      "word_hex": "0x00fa000011eb851e",
+      "ftw": 300647710,
+      "phase": 0,
+      "asf": 250
+    },
+    {
+      "board": 1,
+      "channel": 1,
+      "word_hex": "0x00fa400011eb95e5",
+      "ftw": 300652005,
+      "phase": 16384,
+      "asf": 250
+    },
+    {
+      "board": 1,
+      "channel": 2,
+      "word_hex": "0x00fc000011ecd4aa",
+      "ftw": 300733610,
+      "phase": 0,
+      "asf": 252
+    },
+    {
+      "board": 1,
+      "channel": 3,
+      "word_hex": "0x00fcc08011ece571",
+      "ftw": 300737905,
+      "phase": 49280,
+      "asf": 252
+    },
+    {
+      "board": 1,
+      "channel": 0,
+      "word_hex": "0x00fa00000fdf3b64",
+      "ftw": 266287972,
+      "phase": 0,
+      "asf": 250
+    },
+    {
+      "board": 1,
+      "channel": 1,
+      "word_hex": "0x00fa00001020c49b",
+      "ftw": 270582939,
+      "phase": 0,
+      "asf": 250
+    },
+    {
+      "board": 1,
+      "channel": 2,
+      "word_hex": "0x00fa00000fdf3b64",
+      "ftw": 266287972,
+      "phase": 0,
+      "asf": 250
+    },
+    {
+      "board": 1,
+      "channel": 3,
+      "word_hex": "0x00fa00001020c49b",
+      "ftw": 270582939,
+      "phase": 0,
+      "asf": 250
+    }
+  ],
+  "pulses": [
+    {
+      "mask": 3,
+      "start_tick": 62501429,
+      "duration_ticks": 160
+    },
+    {
+      "mask": 12,
+      "start_tick": 63251429,
+      "duration_ticks": 168
+    },
+    {
+      "mask": 3,
+      "start_tick": 64001429,
+      "duration_ticks": 160
+    },
+    {
+      "mask": 12,
+      "start_tick": 64751429,
+      "duration_ticks": 168
+    },
+    {
+      "mask": 15,
+      "start_tick": 66001431,
+      "duration_ticks": 960
+    },
+    {
+      "mask": 3,
+      "start_tick": 66751427,
+      "duration_ticks": 160
+    },
+    {
+      "mask": 12,
+      "start_tick": 67501427,
+      "duration_ticks": 168
+    },
+    {
+      "mask": 12,
+      "start_tick": 68251427,
+      "duration_ticks": 168
+    },
+    {
+      "mask": 3,
+      "start_tick": 69001427,
+      "duration_ticks": 160
+    },
+    {
+      "mask": 12,
+      "start_tick": 69751427,
+      "duration_ticks": 168
+    },
+    {
+      "mask": 3,
+      "start_tick": 70501430,
+      "duration_ticks": 160
+    },
+    {
+      "mask": 12,
+      "start_tick": 71251432,
+      "duration_ticks": 160
+    }
+  ],
+  "mail": [
+    {
+      "code": "0x23210001",
+      "cycle": 165314,
+      "events": 0
+    },
+    {
+      "code": "0x23210002",
+      "cycle": 165356,
+      "events": 0
+    },
+    {
+      "code": "0x23210011",
+      "cycle": 165384,
+      "events": 0
+    },
+    {
+      "code": "0x23210012",
+      "cycle": 165415,
+      "events": 0
+    },
+    {
+      "code": "0x23210013",
+      "cycle": 165443,
+      "events": 0
+    },
+    {
+      "code": "0x23210014",
+      "cycle": 165470,
+      "events": 0
+    },
+    {
+      "code": "0x2321600d",
+      "cycle": 165485,
+      "events": 0
+    },
+    {
+      "code": "0x226b0001",
+      "cycle": 443476,
+      "events": 0
+    },
+    {
+      "code": "0x1234",
+      "cycle": 1001504,
+      "events": 4
+    },
+    {
+      "code": "0x1235",
+      "cycle": 1001692,
+      "events": 4
+    },
+    {
+      "code": "0x22700001",
+      "cycle": 1094363,
+      "events": 4
+    },
+    {
+      "code": "0x23200001",
+      "cycle": 1228583,
+      "events": 4
+    },
+    {
+      "code": "0x23200100",
+      "cycle": 50702107,
+      "events": 4
+    },
+    {
+      "code": "0x23200101",
+      "cycle": 51864556,
+      "events": 4
+    },
+    {
+      "code": "0x23200002",
+      "cycle": 72044678,
+      "events": 98
+    },
+    {
+      "code": "0x2320600d",
+      "cycle": 72093297,
+      "events": 98
+    }
+  ],
+  "uart": "ABELL_YY_USER\nNQ33_COUNTS (1, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)\n",
+  "counts": [
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "test": "bell_yy",
+  "ion_pulses": [
+    {
+      "ion_mask": 1,
+      "start_tick": 62501429,
+      "duration_ticks": 160
+    },
+    {
+      "ion_mask": 2,
+      "start_tick": 63251429,
+      "duration_ticks": 168
+    },
+    {
+      "ion_mask": 1,
+      "start_tick": 64001429,
+      "duration_ticks": 160
+    },
+    {
+      "ion_mask": 2,
+      "start_tick": 64751429,
+      "duration_ticks": 168
+    },
+    {
+      "ion_mask": 3,
+      "start_tick": 66001431,
+      "duration_ticks": 960
+    },
+    {
+      "ion_mask": 1,
+      "start_tick": 66751427,
+      "duration_ticks": 160
+    },
+    {
+      "ion_mask": 2,
+      "start_tick": 67501427,
+      "duration_ticks": 168
+    },
+    {
+      "ion_mask": 2,
+      "start_tick": 68251427,
+      "duration_ticks": 168
+    },
+    {
+      "ion_mask": 1,
+      "start_tick": 69001427,
+      "duration_ticks": 160
+    },
+    {
+      "ion_mask": 2,
+      "start_tick": 69751427,
+      "duration_ticks": 168
+    },
+    {
+      "ion_mask": 1,
+      "start_tick": 70501430,
+      "duration_ticks": 160
+    },
+    {
+      "ion_mask": 2,
+      "start_tick": 71251432,
+      "duration_ticks": 160
+    }
+  ],
+  "readouts": [
+    {
+      "ion": 3,
+      "count": 4,
+      "tick": 870512
+    },
+    {
+      "ion": 0,
+      "count": 1,
+      "tick": 70501590
+    },
+    {
+      "ion": 1,
+      "count": 2,
+      "tick": 71251592
+    }
+  ],
+  "verified_against_fixture": true,
+  "protection": {
+    "version": "V2.32.3",
+    "status": "PASS",
+    "boot_probes": [
+      {
+        "code": "0x23210001",
+        "cycle": 165314,
+        "events": 0
+      },
+      {
+        "code": "0x23210002",
+        "cycle": 165356,
+        "events": 0
+      },
+      {
+        "code": "0x23210011",
+        "cycle": 165384,
+        "events": 0
+      },
+      {
+        "code": "0x23210012",
+        "cycle": 165415,
+        "events": 0
+      },
+      {
+        "code": "0x23210013",
+        "cycle": 165443,
+        "events": 0
+      },
+      {
+        "code": "0x23210014",
+        "cycle": 165470,
+        "events": 0
+      },
+      {
+        "code": "0x2321600d",
+        "cycle": 165485,
+        "events": 0
+      }
+    ],
+    "source_slot": {
+      "status": "PASS",
+      "start": 1179196,
+      "end": 1183304,
+      "slot_offset": 130620,
+      "source_max_bytes": 4096,
+      "permissions": "R--",
+      "base_sha256": "cc037fecbc3531842385f458c0d2a96420a8a04960e86573a3291e033b73fd89",
+      "elf_sha256": "59ad6edb2f5a5394c2d9bfd0d6da1362fca4c479910299a988bab5a2e80f47d6"
+    },
+    "simulator_sha256": "75d259454ff792b4b0f6d6f7fd00ecfd04c2801bf7a98fecbf34e09143e17874",
+    "scope": "PMP W^X, not privilege isolation or a secure sandbox"
+  }
+}
