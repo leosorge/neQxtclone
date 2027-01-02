@@ -63,7 +63,7 @@ else:
         # reversed-input pair. Readout photons are NOT used.
         state=[1+0j,0j,0j,0j];n=0;seen=[]
         for p,ip in zip(r["pulses"],r["ion_pulses"]):
-            ions=[q for q in (5,10) if ip["ion_mask"]&(1<<q)]
+            ions=[q for q in (5,8) if ip["ion_mask"]&(1<<q)]
             assert ip["ion_mask"]==sum(1<<q for q in ions)
             ps=r["profiles"][n:n+2*len(ions)];n+=len(ps);w=p["duration_ticks"]
             if ps[0]["ftw"]==62000000*(1<<32)//1000000000:
@@ -72,10 +72,10 @@ else:
                 axes=[(i,(ps[2*i]["phase"]-128*q)*2*PI/65536) for i,q in enumerate(ions)]
                 theta=w*PI/1920
             else:
-                q=ions[0];axes=[((5,10).index(q),(ps[1]["phase"]-128*q)*2*PI/65536)]
+                q=ions[0];axes=[((5,8).index(q),(ps[1]["phase"]-128*q)*2*PI/65536)]
                 theta=w*PI/(320+16*q)
             state=rotate(state,theta,axes)
-        assert n==len(r["profiles"]) and seen==[5,10]
+        assert n==len(r["profiles"]) and seen==[5,8]
         pp=probabilities(state);cor=parity(pp)
         assert abs(cor-(1 if fixture=="cross_zz" else -1))<1e-10
         r["model"]={"scope":"ideal spin predictions from observed DDS/RTIO, not SPAD measurements","probabilities":pp,"parity":cor}
