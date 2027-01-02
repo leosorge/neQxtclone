@@ -150,9 +150,9 @@ void micropython_task(void *arg){
  configASSERT(returned==227&&output_len>0&&MM(0x8020)==8&&!MM(0x801c));
  configASSERT(uxTaskGetStackHighWaterMark(NULL)>128);
  MAIL=0x22800001;
- execute(quantum_src,sizeof(quantum_src)-1);
- execute(qasm_src,sizeof(qasm_src)-1);
- execute(compiler_src,sizeof(compiler_src)-1);
+ execute(quantum_src,sizeof(quantum_src)-1);MAIL=0x22800101;
+ execute(qasm_src,sizeof(qasm_src)-1);MAIL=0x22800102;
+ execute(compiler_src,sizeof(compiler_src)-1);MAIL=0x22800103;
  mp_store_global(qstr_from_str("bell_source"),mp_obj_new_str(bell_src,sizeof(bell_src)-1));
  gc_collect();execute(target_src,sizeof(target_src)-1);
  configASSERT(returned==229&&MM(0x8020)==78&&!MM(0x801c));

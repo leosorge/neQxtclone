@@ -83,12 +83,13 @@ int main(int argc,char **argv){
  top.clk=0;top.rst=0;top.interlock_ok=1;top.irq_external=0;
  top.uart_rx=1;top.dc_configured=1;top.dds_configured=1;top.sampler_configured=1;top.oven_configured=1;top.urukul_rev9=10;top.adc_miso=1;top.dds_miso=0;
  top.eval();top.rst=1;top.eval();for(unsigned n=0;n<12;n++)tick(n);top.rst=0;
- bool prev_cs=1,prev_ldac=1,saw_uart=false;unsigned frames=0,commits=0,pulses=0,prev_mask=0;uint64_t on=0;
- for(unsigned n=0;n<60000000;n++){
+ bool prev_cs=1,prev_ldac=1,saw_uart=false;unsigned frames=0,commits=0,pulses=0,prev_mask=0;uint32_t prev_mail=0;uint64_t on=0;
+ for(unsigned n=0;n<240000000;n++){
   if(top.sim_mailbox==0x22800002)top.interlock_ok=0;
   if(top.sim_mailbox==0x1234)top.irq_external=1;
   if(top.sim_mailbox==0x1235)top.irq_external=0;
   tick(n);
+  if(top.sim_mailbox!=prev_mail){prev_mail=top.sim_mailbox;std::cout<<"MAIL "<<std::hex<<prev_mail<<std::dec<<" cycle "<<n<<" events "<<top.rtio_events<<"\n";}
   if(!prev_cs&&top.dc_cs_n)frames++;
   if(prev_ldac&&!top.dc_ldac_n)commits++;
   prev_cs=top.dc_cs_n;prev_ldac=top.dc_ldac_n;saw_uart|=!top.uart_tx;
