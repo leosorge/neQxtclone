@@ -60,7 +60,8 @@ dc_wait:
   jal ra,event
 adc_wait:
   lw t0,0(s3)
-  andi t0,t0,2048
+  srli t0,t0,11
+  andi t0,t0,1
   bnez t0,adc_wait
   lw t0,16(s3)
   li t1,-1

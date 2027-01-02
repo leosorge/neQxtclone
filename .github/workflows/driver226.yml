@@ -1,0 +1,18 @@
+name: V2.26a typed driver contract
+on:
+  push:
+    branches: [main]
+    paths: ['v226/**', '.github/workflows/driver226.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          gcc -std=c11 -Wall -Wextra -Werror -O2 v226/driver.c v226/test.c -o /tmp/nq226_host
+          /tmp/nq226_host
