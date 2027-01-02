@@ -1,0 +1,15 @@
+<section class="panel" id="ibex232" style="margin-top:16px">
+ <div class="panel-head"><div><h2>V2.32 — Ibex virtuale / Verilator</h2><p>Processore RISC-V, FreeRTOS e RTIO simulati · job remoto separato dal modello matematico.</p></div><a href="https://github.com/leosorge/neQxtclone/actions/workflows/soc232.yml" target="_blank" rel="noopener">Apri workflow GitHub</a></div>
+ <p>Per eseguire il codice corrente su Ibex: genera il Base64, copia il valore nel campo <code>program_b64</code> di Run workflow, avvia il job e importa il file <code>custom/observed.json</code> dell'artefatto <code>v232-observed</code>. Il sito non conserva credenziali GitHub. Massimo 4096 byte; il port RV32 usa interi e supporta solo il mapping elettronico q0–q1.</p>
+ <div class="actions"><button id="ibexEncode" type="button">Prepara programma per Ibex</button><button id="ibexCopy" type="button">Copia Base64</button></div>
+ <textarea id="ibexB64" readonly aria-label="Programma Base64" rows="2" style="width:100%;background:#101921;color:var(--fg);border:1px solid var(--edge);border-radius:6px;padding:8px;resize:vertical"></textarea>
+ <p id="ibexInputStatus" role="status" aria-live="polite"></p>
+ <div class="actions"><label>Importa report JSON <input id="ibexFile" type="file" accept=".json,application/json"></label><label>Prove di riferimento <select id="ibexSample"><option value="">Seleziona prova</option><!--V232_SAMPLES--></select></label><button id="ibexLoadSample" type="button" disabled>Carica codice della prova</button></div>
+ <div id="ibexResult" hidden>
+  <h3>Risultato osservato in RTL</h3><p id="ibexStatus"></p><p id="ibexMatch"></p>
+  <h3>UART del processore</h3><pre id="ibexUart" style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;background:#101921;padding:12px;border-radius:6px"></pre>
+  <h3>Impulsi RTIO osservati</h3><div id="ibexPulses" class="table-scroll"></div>
+  <h3>Parole SPI osservate</h3><div id="ibexProfiles" class="table-scroll"></div>
+ </div>
+ <p class="sub">I conteggi SPAD sono sintetici; gli stati quantistici del laboratorio restano calcolati nel modello WASM. Nessun dispositivo fisico è collegato. I report di riferimento non costituiscono nuove esecuzioni del codice corrente.</p>
+</section>

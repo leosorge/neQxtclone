@@ -1,0 +1,60 @@
+/* V2.32 browser bridge. No GitHub token, no local RTL execution. */
+const $ = id=>document.getElementById(id);
+const fmt = n=>Number(n).toLocaleString('it-IT');
+const encoder=new TextEncoder();
+let current=null,selectedSample='';
+async function hash(source){
+ const digest=await crypto.subtle.digest('SHA-256',encoder.encode(source));
+ return [...new Uint8Array(digest)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+function table(container,headers,rows){
+ const t=document.createElement('table'),h=t.createTHead().insertRow();
+ for(const x of headers){const c=document.createElement('th');c.textContent=x;h.append(c);}
+ const b=t.createTBody();for(const vals of rows){const row=b.insertRow();for(const v of vals){const c=row.insertCell();c.textContent=String(v);}}
+ container.replaceChildren(t);
+}
+function display(r){
+ if(r.schema!=='neqxt.v232.observed.v1'||!r.input||!r.summary||!Array.isArray(r.profiles)||!Array.isArray(r.pulses)||r.profiles.length>300||r.pulses.length>64||typeof r.uart!=='string')throw new Error('Formato report non valido');
+ current=r;
+ const s=r.summary;
+ $('ibexResult').hidden=false;
+ $('ibexStatus').textContent=s.status+' · '+fmt(s.cycles)+' cicli · '+fmt(s.events)+' eventi RTIO totali · '+fmt(s.profiles)+' profili DDS · '+fmt(s.pulses)+' impulsi. SPAD sintetico: '+(r.counts? r.counts.join(' / '):'—');
+ $('ibexUart').textContent=r.uart;
+ table($('ibexPulses'),['Maschera','Inizio (tick)','Durata (tick)','Durata (µs)'],r.pulses.map(p=>['0x'+Number(p.mask).toString(16),fmt(p.start_tick),fmt(p.duration_ticks),(Number(p.duration_ticks)*.008).toFixed(3)]));
+ table($('ibexProfiles'),['Scheda','Canale','FTW','Fase','ASF','Parola SPI'],r.profiles.map(p=>[p.board,p.channel,p.ftw,p.phase,p.asf,p.word_hex]));
+ compare();
+}
+async function compare(){
+ if(!current)return;
+ try{
+  const match=await hash($('code').value)===current.input.source_sha256;
+  $('ibexMatch').textContent=match?'SHA-256 identico: report relativo al sorgente corrente.':'Sorgente diverso: questo report non è il risultato del programma corrente.';
+ }catch(e){$('ibexMatch').textContent='Confronto SHA-256 non disponibile.';}
+}
+$('code').addEventListener('input',compare);
+$('example').addEventListener('change',()=>setTimeout(compare,0));
+$('ibexEncode').addEventListener('click',()=>{
+ const bytes=encoder.encode($('code').value);
+ if(!bytes.length||bytes.length>4096){$('ibexInputStatus').textContent='Sorgente fuori limite: 1–4096 byte.';return;}
+ $('ibexB64').value=btoa(String.fromCharCode(...bytes));$('ibexB64').select();$('ibexInputStatus').textContent=bytes.length+' byte. Copia il valore nel campo program_b64 del workflow.';
+});
+$('ibexCopy').addEventListener('click',async()=>{
+ if(!$('ibexB64').value)return;
+ try{await navigator.clipboard.writeText($('ibexB64').value);$('ibexInputStatus').textContent='Base64 copiato.';}catch(e){$('ibexB64').select();$('ibexInputStatus').textContent='Usa Ctrl+C per copiare il testo selezionato.';}
+});
+$('ibexFile').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{if(file.size>2*1024*1024)throw Error('Report troppo grande');display(JSON.parse(await file.text()));}
+ catch(e){$('ibexInputStatus').textContent='Errore: '+e.message;}finally{e.target.value='';}
+});
+$('ibexSample').addEventListener('change',async e=>{
+ const name=e.target.value;selectedSample=name;$('ibexLoadSample').disabled=!name;if(!name)return;
+ try{const response=await fetch('ibex/'+name+'.json');if(!response.ok)throw Error('Report non disponibile');display(await response.json());}
+ catch(e){$('ibexInputStatus').textContent='Errore: '+e.message;}
+});
+
+$('ibexLoadSample').addEventListener('click',async()=>{
+ if(!selectedSample)return;
+ try{const r=await fetch('ibex/'+selectedSample+'.py');if(!r.ok)throw Error('Sorgente non disponibile');$('code').value=await r.text();$('code').dispatchEvent(new Event('input',{bubbles:true}));}
+ catch(e){$('ibexInputStatus').textContent='Errore: '+e.message;}
+});
