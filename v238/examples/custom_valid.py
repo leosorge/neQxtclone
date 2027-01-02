@@ -1,0 +1,6 @@
+q=QuantumProgram(12)
+q.rx(11,2048)
+q.xx(11,0,2048)
+q.measure(11)
+q.measure(0)
+print("CUSTOM_VALID_USER")
