@@ -111,8 +111,8 @@ always @(posedge dds_update[0] or posedge dds_update[1] or posedge dds_update[2]
 always @(posedge clk) if(!rst&&(rf_gate||laser_gate!=0||ttl_out!=0))$fatal(1,"physical actuation");
 task tick;begin @(negedge clk);#1;end endtask
 task check(input bit ok,input string msg);if(!ok)$fatal(1,"%s",msg);endtask
-task wr(input [31:0] a,d);begin addr=a;wdata=d;cyc=1;stb=1;#1;check(ack&&!err,"Wishbone");tick;cyc=0;stb=0;repeat(3)tick;end endtask
-task rd(input [31:0] a,input [31:0] expected,input [31:0] mask);begin addr=a;we=0;cyc=1;stb=1;#1;check(ack&&!err&&((rdata&mask)==expected),"Wishbone read");tick;cyc=0;stb=0;we=1;end endtask
+task wr(input [31:0] a,d);begin tick;addr=a;wdata=d;cyc=1;stb=1;#1;check(ack&&!err,"Wishbone");tick;cyc=0;stb=0;repeat(3)tick;end endtask
+task rd(input [31:0] a,input [31:0] expected,input [31:0] mask);begin tick;addr=a;we=0;cyc=1;stb=1;#1;check(ack&&!err&&((rdata&mask)==expected),"Wishbone read");tick;cyc=0;stb=0;we=1;end endtask
 task queue(input [31:0] a,d);reg [63:0] ts;begin ts=now+256;wr('h8008,ts[31:0]);wr('h800c,ts[63:32]);wr('h8010,a);wr('h8014,d);wr('h8018,1);n=n+1;wait(events==n);tick;end endtask
 task reset_all;begin
  rst=1;permit=1;nb=0;rdidx=0;selcode=0;n=0;
@@ -130,12 +130,12 @@ initial begin
  check(init_ready==15&&verified==16&&att_shadow==0&&!faults&&!errors,"all ready");
  $display("PASS both CPLD revisions, 16 DDS init/readback, PLL lock, zero profiles, maximum attenuation");
  att_stage=32'h10203040;queue('h9034,2);wait(!maintenance_busy);tick;
- check(att_shadow[95:64]==att_stage&&atten[2]==att_stage&&!faults,"attenuation restore");
+ check(att_shadow[95:64]==att_stage&&atten[2]==att_stage&&!faults,"attenuation restore");$display("PASS attenuation runtime");
  queue('h9038,2);wait(!maintenance_busy);tick;check(urukul_status[59:56]==15&&!faults,"status read");
  queue('h903c,1);repeat(4)begin tick;check(sync_candidate=={3{now[0]}},"sync common tick");end
  for(integer i=0;i<4;i=i+1)begin
  integer ch;ch=i==0?12:(i-1)*4+1;
- queue('h9010,ch);wait(pending[ch]);tick;queue('h9014,i);wait(committed[ch]);tick;wait(dds_update==0);
+ queue('h9010,ch);$display("PROFILE requested ch=%0d errors=%0h busy=%b",ch,errors,dut.dds_busy);wait(pending[ch]);tick;queue('h9014,i);wait(committed[ch]);tick;wait(dds_update==0);tick;
  end
  queue('h9018,2);check(laser_candidate==2,"laser candidate");queue('h9018,0);
  check(profiles==4&&!errors&&!faults,"RTIO runtime transfer");
@@ -165,5 +165,5 @@ initial begin
  $display("PASS rejection: uninitialized, revision, attenuation, AUX, PLL timeout and permit loss");
  $finish;
 end
-initial begin #5000000;$fatal(1,"timeout");end
+initial begin #5000000;$fatal(1,"timeout events=%0d expected=%0d errors=%h pending=%h committed=%h profile_busy=%b maint_busy=%b spi_busy=%b address=%h",events,n,errors,pending,committed,dut.dds_busy,maintenance_busy,dut.spi_busy,addr);end
 endmodule

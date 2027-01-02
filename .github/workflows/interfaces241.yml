@@ -49,6 +49,7 @@ jobs:
           verilator --binary --timing -Wno-fatal --top-module testdc241 --Mdir build/v241/objdc v222/dc_ttl.sv v241/dc.sv v241/testdc.sv > build/v241/compile_dc.log 2>&1
           build/v241/objdc/Vtestdc241 | tee build/v241/verilator_dc.log
       - name: Compare baseline and both RAM choices on XC7
+        if: always()
         run: |
           set -o pipefail
           BASE="build/v210/rtio_sched.v v210/mmio.sv v221/interfaces.sv v222/dc_ttl.sv v223/drivers.sv"
