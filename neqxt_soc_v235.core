@@ -1,0 +1,37 @@
+CAPI=2:
+name: leosorge:neqxt:soc_v235:0.1
+description: V2.35 pair addressed RTL with PMP
+filesets:
+  rtl:
+    depend:
+      - lowrisc:ibex:ibex_top
+      - lowrisc:prim_generic:all
+    files:
+      - v28/rtl/obi_wb.sv
+      - v230/timer_shared.sv
+      - v210/mmio.sv
+      - build/v210/rtio_sched.v
+      - v214/uart.sv
+      - v221/interfaces.sv
+      - v222/dc_ttl.sv
+      - v223/drivers.sv
+      - v241/dc.sv
+      - v241/spi.sv
+      - v241/maintain.sv
+      - v235/ion_select.sv
+      - build/v235/dispatch.sv
+      - build/v235/neqxt_soc_v225b.sv
+    file_type: systemVerilogSource
+  sim:
+    files:
+      - build/v235/sim.cpp
+    file_type: cppSource
+targets:
+  sim:
+    default_tool: verilator
+    filesets: [rtl, sim]
+    toplevel: neqxt_soc_v225b
+    tools:
+      verilator:
+        mode: cc
+        verilator_options: ["-Wno-fatal", "--unroll-count", "72", "-CFLAGS", "-std=c++17"]
