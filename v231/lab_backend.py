@@ -5,6 +5,9 @@ No hardware, no timing claim between pulse blocks. User code runs in WASM.
 import math
 import json
 
+def _conj(z):
+    return complex(z.real,-z.imag)
+
 def _basis_label(i,n):
     return "".join("1" if (i>>b)&1 else "0" for b in range(n-1,-1,-1))
 
@@ -115,7 +118,7 @@ def lab_report(program,shots=1024,seed=1):
     for q in range(n):
         m=1<<q
         p1=sum(p[i] for i in range(len(p)) if i&m)
-        coherence=sum(v[i]*v[i|m].conjugate() for i in range(len(v)) if not i&m)
+        coherence=sum(v[i]*_conj(v[i|m]) for i in range(len(v)) if not i&m)
         purity=(1-p1)**2+p1*p1+2*abs(coherence)**2
         marginals.append({"ion":q,"p1":p1,"x":2*coherence.real,"y":-2*coherence.imag,"z":1-2*p1,"purity":purity})
     axes=sorted(measured) if measured else list(range(n))
@@ -133,7 +136,7 @@ def lab_report(program,shots=1024,seed=1):
         a,b,c,d=v
         ent={"concurrence":2*abs(a*d-b*c),
              "bell_fidelity":abs(a+d)**2/2,
-             "xx":2*(a.conjugate()*d+b.conjugate()*c).real,
+             "xx":2*(_conj(a)*d+_conj(b)*c).real,
              "zz":p[0]+p[3]-p[1]-p[2]}
     return {"n":n,"native":native,"states":states,"norm":norm,
             "marginals":marginals,"measurement":measurement,"measured":axes,

@@ -43,6 +43,10 @@ jobs:
           mp.runPython('assert sum(i*i for i in range(10)) == 285');
           console.log('PASS actual MicroPython WASM');
           JS
+      - name: Run numerical and WASM regression
+        run: |
+          python v231/test_lab.py
+          node v231/test_wasm.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
