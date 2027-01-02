@@ -1,0 +1,257 @@
+{
+  "status": "PASS",
+  "same_firmware": true,
+  "same_simulator": true,
+  "base_sha256": "cc037fecbc3531842385f458c0d2a96420a8a04960e86573a3291e033b73fd89",
+  "simulator_sha256": "75d259454ff792b4b0f6d6f7fd00ecfd04c2801bf7a98fecbf34e09143e17874",
+  "verified_ions": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "mapping": [
+    {
+      "ion": 0,
+      "dds_pair": [
+        0,
+        1
+      ],
+      "board": 1,
+      "logical_mask": 1,
+      "synthetic_count": 1
+    },
+    {
+      "ion": 1,
+      "dds_pair": [
+        2,
+        3
+      ],
+      "board": 1,
+      "logical_mask": 2,
+      "synthetic_count": 2
+    },
+    {
+      "ion": 2,
+      "dds_pair": [
+        4,
+        5
+      ],
+      "board": 2,
+      "logical_mask": 4,
+      "synthetic_count": 3
+    },
+    {
+      "ion": 3,
+      "dds_pair": [
+        6,
+        7
+      ],
+      "board": 2,
+      "logical_mask": 8,
+      "synthetic_count": 4
+    },
+    {
+      "ion": 4,
+      "dds_pair": [
+        8,
+        9
+      ],
+      "board": 3,
+      "logical_mask": 16,
+      "synthetic_count": 5
+    },
+    {
+      "ion": 5,
+      "dds_pair": [
+        10,
+        11
+      ],
+      "board": 3,
+      "logical_mask": 32,
+      "synthetic_count": 6
+    },
+    {
+      "ion": 6,
+      "dds_pair": [
+        0,
+        1
+      ],
+      "board": 1,
+      "logical_mask": 64,
+      "synthetic_count": 7
+    },
+    {
+      "ion": 7,
+      "dds_pair": [
+        2,
+        3
+      ],
+      "board": 1,
+      "logical_mask": 128,
+      "synthetic_count": 8
+    },
+    {
+      "ion": 8,
+      "dds_pair": [
+        4,
+        5
+      ],
+      "board": 2,
+      "logical_mask": 256,
+      "synthetic_count": 9
+    },
+    {
+      "ion": 9,
+      "dds_pair": [
+        6,
+        7
+      ],
+      "board": 2,
+      "logical_mask": 512,
+      "synthetic_count": 10
+    },
+    {
+      "ion": 10,
+      "dds_pair": [
+        8,
+        9
+      ],
+      "board": 3,
+      "logical_mask": 1024,
+      "synthetic_count": 11
+    },
+    {
+      "ion": 11,
+      "dds_pair": [
+        10,
+        11
+      ],
+      "board": 3,
+      "logical_mask": 2048,
+      "synthetic_count": 12
+    }
+  ],
+  "cases": [
+    {
+      "test": "all12",
+      "probes": 7,
+      "status": "PASS",
+      "cycles": 82093299,
+      "profiles": 48,
+      "verified": 16,
+      "pulses": 24,
+      "events": 188,
+      "spad": 1,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d"
+    },
+    {
+      "test": "bell",
+      "probes": 7,
+      "status": "PASS",
+      "cycles": 70343299,
+      "profiles": 22,
+      "verified": 16,
+      "pulses": 10,
+      "events": 84,
+      "spad": 2,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d"
+    },
+    {
+      "test": "invalid_ion",
+      "probes": 7,
+      "status": "REJECT",
+      "cycles": 52468299,
+      "profiles": 0,
+      "verified": 0,
+      "pulses": 0,
+      "events": 4,
+      "spad": 4,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320bad0"
+    },
+    {
+      "test": "only11",
+      "probes": 7,
+      "status": "PASS",
+      "cycles": 63343298,
+      "profiles": 4,
+      "verified": 16,
+      "pulses": 2,
+      "events": 23,
+      "spad": 12,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d"
+    },
+    {
+      "test": "qasm",
+      "probes": 7,
+      "status": "PASS",
+      "cycles": 72968299,
+      "profiles": 22,
+      "verified": 16,
+      "pulses": 10,
+      "events": 84,
+      "spad": 2,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d"
+    },
+    {
+      "test": "repeated_readout",
+      "probes": 7,
+      "status": "REJECT",
+      "cycles": 53093298,
+      "profiles": 0,
+      "verified": 0,
+      "pulses": 0,
+      "events": 4,
+      "spad": 4,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320bad0"
+    },
+    {
+      "test": "unsupported_pair",
+      "probes": 7,
+      "status": "REJECT",
+      "cycles": 52968298,
+      "profiles": 0,
+      "verified": 0,
+      "pulses": 0,
+      "events": 4,
+      "spad": 4,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320bad0"
+    }
+  ]
+}
