@@ -1,0 +1,93 @@
+name: V2.34 two-ion complementary-basis model
+on:
+  push:
+    branches: [main]
+    paths: ['v234/**', '.github/workflows/soc234.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Fetch pinned sources and tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends picolibc-riscv64-unknown-elf gcc-riscv64-unknown-elf binutils-riscv64-unknown-elf verilator make g++
+          fetch() { git init "$RUNNER_TEMP/$1"; git -C "$RUNNER_TEMP/$1" remote add origin "https://github.com/$2.git"; git -C "$RUNNER_TEMP/$1" fetch --depth 1 origin "$3"; git -C "$RUNNER_TEMP/$1" checkout --detach FETCH_HEAD; test "$(git -C "$RUNNER_TEMP/$1" rev-parse HEAD)" = "$3"; }
+          fetch ibex lowRISC/ibex 8dab66b514ab57f9705cfbaaf70d272fa27c58cc
+          fetch artiq m-labs/artiq 7d7b85f377e0c172ae3496f0c03cfb6cb85ba022
+          fetch migen m-labs/migen e19524c963a8342952840983047557707fbe0b6a
+          fetch misoc m-labs/misoc 98227d90be73ead8b797eca74da7c58d0c18f378
+          fetch freertos FreeRTOS/FreeRTOS-Kernel dbf70559b27d39c1fdb68dfb9a32140b6a6777a0
+          fetch micropython micropython/micropython 647c8b96cae7e202c7a020395b7cfe65e5b8ce04
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check fusesoc==2.4.3 mako pyyaml packaging hjson typeguard==2.13.3 portalocker pydantic svg.py typing-utils pathlib3x colorama jinja2
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+          echo "PYTHONPATH=$RUNNER_TEMP/migen:$RUNNER_TEMP/misoc:$RUNNER_TEMP/artiq" >> "$GITHUB_ENV"
+      - name: Build once and audit read-only program slot
+        run: bash v233/build.sh "$RUNNER_TEMP/ibex" "$RUNNER_TEMP/freertos" "$RUNNER_TEMP/micropython"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v233-bundle
+          path: build/v233/bundle/
+          if-no-files-found: error
+          retention-days: 7
+  execute:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        fixture: [bell_zz, bell_xx, bell_yy, ms_zz, ms_xy, ms_yx, ms_negative_xy, product_xx]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: v233-bundle
+          path: build/v233/bundle
+      - name: Run protected target
+        run: bash v234/run_case.sh "${{ matrix.fixture }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v234-observed-${{ matrix.fixture }}
+          path: |
+            build/v234/${{ matrix.fixture }}/observed.json
+            build/v234/${{ matrix.fixture }}/pmp_report.json
+            build/v234/${{ matrix.fixture }}/input.json
+            build/v234/${{ matrix.fixture }}/*.tsv
+            build/v234/${{ matrix.fixture }}/uart.txt
+            build/v234/${{ matrix.fixture }}/sim.log
+            build/v234/${{ matrix.fixture }}/program.py
+          if-no-files-found: error
+          retention-days: 7
+  summary:
+    needs: execute
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v234-observed-*
+          path: build/v234/reports
+      - name: Reconstruct spin evolution from observed DDS and RTIO
+        run: python3 v234/spin.py build/v234/reports
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v234-summary
+          path: build/v234/reports/summary.json
+          if-no-files-found: error
+          retention-days: 7
