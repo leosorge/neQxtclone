@@ -1,0 +1,5 @@
+AOVERFLOW_USER
+Traceback (most recent call last):
+  File "<v232>", in <module>
+  File "<v232>", in compile_plan
+ValueError: plan capacity

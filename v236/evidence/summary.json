@@ -1,0 +1,504 @@
+{
+  "schema": "neqxt.v236.result.v1",
+  "status": "PASS",
+  "scope": "ideal model, not measured ions",
+  "base_sha256": "3d3c8b41c9a27fc78d3f8d13beee3b16330ca1dccb9acfe4b3a5305bba01d4cb",
+  "simulator_sha256": "54021b4b527ccb6dbe9686f2b288e02ad52b238589497f20b0a6706904ab9b33",
+  "plan_capacity": 64,
+  "ghz": [
+    {
+      "n": 3,
+      "p_endpoints": 1.0,
+      "x_parity": 1.0,
+      "fidelity_lower_bound": 1.0,
+      "genuine_entanglement_threshold": 0.5,
+      "xx_gates": 2,
+      "plan_steps_z": 10,
+      "plan_steps_x": 13
+    },
+    {
+      "n": 6,
+      "p_endpoints": 0.9999999999999998,
+      "x_parity": 0.9999999999999998,
+      "fidelity_lower_bound": 0.9999999999999997,
+      "genuine_entanglement_threshold": 0.5,
+      "xx_gates": 5,
+      "plan_steps_z": 19,
+      "plan_steps_x": 25
+    },
+    {
+      "n": 12,
+      "p_endpoints": 0.9999999999999998,
+      "x_parity": 0.9999999999999997,
+      "fidelity_lower_bound": 0.9999999999999996,
+      "genuine_entanglement_threshold": 0.5,
+      "xx_gates": 11,
+      "plan_steps_z": 39,
+      "plan_steps_x": 51
+    }
+  ],
+  "classical_mixture": {
+    "endpoint_population": 1,
+    "x_parity": 0,
+    "fidelity_lower_bound": 0.5
+  },
+  "cases": [
+    {
+      "test": "ghz12_minus_x",
+      "status": "PASS",
+      "cycles": 111218296,
+      "profiles": 124,
+      "verified": 16,
+      "pulses": 51,
+      "events": 421,
+      "spad": 12,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "xx_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "pmp_probes": 7,
+      "model": {
+        "n": 12,
+        "basis": "x",
+        "parity": -0.9999999999999996,
+        "endpoint_population": 2.2974185075416737e-33,
+        "max_probability_error": 5.421010862427522e-19,
+        "scope": "ideal model from observed DDS/RTIO, not photon measurements"
+      }
+    },
+    {
+      "test": "ghz12_x",
+      "status": "PASS",
+      "cycles": 110968296,
+      "profiles": 124,
+      "verified": 16,
+      "pulses": 51,
+      "events": 421,
+      "spad": 12,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "xx_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "pmp_probes": 7,
+      "model": {
+        "n": 12,
+        "basis": "x",
+        "parity": 0.9999999999999997,
+        "endpoint_population": 0.0009765624999999997,
+        "max_probability_error": 3.7947076036992655e-19,
+        "scope": "ideal model from observed DDS/RTIO, not photon measurements"
+      }
+    },
+    {
+      "test": "ghz12_yyx",
+      "status": "PASS",
+      "cycles": 111218298,
+      "profiles": 124,
+      "verified": 16,
+      "pulses": 51,
+      "events": 421,
+      "spad": 12,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "xx_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "pmp_probes": 7,
+      "model": {
+        "n": 12,
+        "basis": "yyx",
+        "parity": -0.9999999999999997,
+        "endpoint_population": 1.9339546272322812e-33,
+        "max_probability_error": 3.7947076036992655e-19,
+        "scope": "ideal model from observed DDS/RTIO, not photon measurements"
+      }
+    },
+    {
+      "test": "ghz12_z",
+      "status": "PASS",
+      "cycles": 101218298,
+      "profiles": 100,
+      "verified": 16,
+      "pulses": 39,
+      "events": 337,
+      "spad": 12,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "xx_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "pmp_probes": 7,
+      "model": {
+        "n": 12,
+        "basis": "z",
+        "parity": 0.9999999999999998,
+        "endpoint_population": 0.9999999999999998,
+        "max_probability_error": 1.1102230246251565e-16,
+        "scope": "ideal model from observed DDS/RTIO, not photon measurements"
+      }
+    },
+    {
+      "test": "ghz3_x",
+      "status": "PASS",
+      "cycles": 75968298,
+      "profiles": 30,
+      "verified": 16,
+      "pulses": 13,
+      "events": 110,
+      "spad": 3,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "xx_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "pmp_probes": 7,
+      "model": {
+        "n": 3,
+        "basis": "x",
+        "parity": 1.0,
+        "endpoint_population": 0.25,
+        "max_probability_error": 6.748749778330896e-32,
+        "scope": "ideal model from observed DDS/RTIO, not photon measurements"
+      }
+    },
+    {
+      "test": "ghz3_z",
+      "status": "PASS",
+      "cycles": 73343297,
+      "profiles": 24,
+      "verified": 16,
+      "pulses": 10,
+      "events": 89,
+      "spad": 3,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "xx_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "pmp_probes": 7,
+      "model": {
+        "n": 3,
+        "basis": "z",
+        "parity": 2.220446049250313e-16,
+        "endpoint_population": 1.0,
+        "max_probability_error": 2.220446049250313e-16,
+        "scope": "ideal model from observed DDS/RTIO, not photon measurements"
+      }
+    },
+    {
+      "test": "ghz6_x",
+      "status": "PASS",
+      "cycles": 87093296,
+      "profiles": 60,
+      "verified": 16,
+      "pulses": 25,
+      "events": 209,
+      "spad": 6,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "xx_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "pmp_probes": 7,
+      "model": {
+        "n": 6,
+        "basis": "x",
+        "parity": 0.9999999999999998,
+        "endpoint_population": 0.062499999999999986,
+        "max_probability_error": 6.938893903907228e-18,
+        "scope": "ideal model from observed DDS/RTIO, not photon measurements"
+      }
+    },
+    {
+      "test": "ghz6_z",
+      "status": "PASS",
+      "cycles": 82093296,
+      "profiles": 48,
+      "verified": 16,
+      "pulses": 19,
+      "events": 167,
+      "spad": 6,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "xx_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "pmp_probes": 7,
+      "model": {
+        "n": 6,
+        "basis": "z",
+        "parity": 0.9999999999999998,
+        "endpoint_population": 0.9999999999999998,
+        "max_probability_error": 1.1102230246251565e-16,
+        "scope": "ideal model from observed DDS/RTIO, not photon measurements"
+      }
+    },
+    {
+      "test": "overflow",
+      "status": "REJECT",
+      "cycles": 56843298,
+      "profiles": 0,
+      "verified": 0,
+      "pulses": 0,
+      "events": 4,
+      "spad": 4,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320bad0",
+      "xx_pairs": [],
+      "pmp_probes": 7
+    }
+  ]
+}
