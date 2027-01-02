@@ -1,0 +1,2 @@
+# V2.25b — Ibex OBI RTIO integration
+Single staged RTIO block, no legacy actuator bank. UART, timer, 256 KiB RAM and OBI/Wishbone preserved. Bare-metal firmware stages DC and DDS, schedules DC/ADC/SPAD and oven candidate events, verifies readback. The simulation harness checks physical gate outputs remain zero, DC commit and latched loss of interlock. Digital simulation only: no board pin constraints, external safety circuit or physical validation. CI pending. Next: FreeRTOS serialised driver, timeouts, MicroPython API and full DDS slave models.
