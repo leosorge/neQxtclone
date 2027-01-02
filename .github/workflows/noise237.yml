@@ -1,0 +1,35 @@
+name: V2.37 exact noise model on archived GHZ traces
+on:
+  push:
+    branches: [main]
+    paths: ['v237/**', '.github/workflows/noise237.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install numpy==2.2.6
+      - name: Independent density matrix and Bell checks
+        run: |
+          mkdir -p build/v237
+          set -o pipefail
+          python v237/test_density.py v236/evidence | tee build/v237/test.log
+      - name: Exact noise model and sensitivity sweep
+        run: |
+          set -o pipefail
+          python v237/noise.py v236/evidence build/v237/summary.json | tee build/v237/model.log
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v237-result
+          path: build/v237/
+          if-no-files-found: error
+          retention-days: 7
