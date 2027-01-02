@@ -1,0 +1,54 @@
+{
+  "variant": "pmp_on",
+  "tool": "Yosys",
+  "part": "xc7a100tfgg484-3",
+  "firmware_sha256": "75f61cc77e4797fab91d9f1a85a8e2bb7d9cbafdb11c03b18f2dacd8b6381da8",
+  "resources": [
+    {
+      "resource": "Logic LUT primitives",
+      "used": 7335,
+      "capacity": 63400,
+      "nominal_remaining": 56065
+    },
+    {
+      "resource": "FF/latch primitives",
+      "used": 4425,
+      "capacity": 126800,
+      "nominal_remaining": 122375
+    },
+    {
+      "resource": "BRAM36 equivalent",
+      "used": 65.0,
+      "capacity": 135,
+      "nominal_remaining": 70.0
+    },
+    {
+      "resource": "DSP48E1",
+      "used": 1,
+      "capacity": 240,
+      "nominal_remaining": 239
+    }
+  ],
+  "lutram": {
+    "RAM32M": 83
+  },
+  "srl": {},
+  "cell_types": {
+    "CARRY4": 395,
+    "LUT3": 1365,
+    "LUT2": 1306,
+    "LUT6": 948,
+    "LUT5": 2452,
+    "LUT4": 1264,
+    "MUXF7": 10,
+    "INV": 152,
+    "FDPE": 8,
+    "FDRE": 3484,
+    "FDCE": 853,
+    "FDSE": 79,
+    "LDCE": 1,
+    "DSP48E1": 1,
+    "RAM32M": 83,
+    "RAMB36E1": 65
+  }
+}

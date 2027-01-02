@@ -1,0 +1,52 @@
+{
+  "part": "xc7a100tfgg484-3",
+  "firmware_sha256": "75f61cc77e4797fab91d9f1a85a8e2bb7d9cbafdb11c03b18f2dacd8b6381da8",
+  "same_other_rtl": true,
+  "resources": [
+    {
+      "resource": "Logic LUT primitives",
+      "pmp_off": 6053,
+      "pmp_on": 7335,
+      "delta": 1282,
+      "capacity": 63400,
+      "remaining": 56065,
+      "used_pct": 11.569400630914826
+    },
+    {
+      "resource": "FF/latch primitives",
+      "pmp_off": 4269,
+      "pmp_on": 4425,
+      "delta": 156,
+      "capacity": 126800,
+      "remaining": 122375,
+      "used_pct": 3.4897476340694005
+    },
+    {
+      "resource": "BRAM36 equivalent",
+      "pmp_off": 65.0,
+      "pmp_on": 65.0,
+      "delta": 0.0,
+      "capacity": 135,
+      "remaining": 70.0,
+      "used_pct": 48.148148148148145
+    },
+    {
+      "resource": "DSP48E1",
+      "pmp_off": 1,
+      "pmp_on": 1,
+      "delta": 0,
+      "capacity": 240,
+      "remaining": 239,
+      "used_pct": 0.4166666666666667
+    }
+  ],
+  "lutram_off": {
+    "RAM32M": 83
+  },
+  "lutram_on": {
+    "RAM32M": 83
+  },
+  "srl_off": {},
+  "srl_on": {},
+  "limitations": "Logic LUT primitives exclude LUTRAM/SRL; no placement, routing, timing or physical EEM/DDR/Ethernet/DRTIO."
+}

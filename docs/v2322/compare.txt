@@ -1,0 +1,10 @@
+V2.32.1 | controlled PMP comparison
+Resource | PMP off | PMP on | Delta | Capacity | Nominal remaining | Used %
+Logic LUT primitives | 6053 | 7335 | +1282 | 63400 | 56065 | 11.57
+FF/latch primitives | 4269 | 4425 | +156 | 126800 | 122375 | 3.49
+BRAM36 equivalent | 65 | 65 | +0 | 135 | 70 | 48.15
+DSP48E1 | 1 | 1 | +0 | 240 | 239 | 0.42
+{'RAM32M': 83}
+{'RAM32M': 83}
+Logic LUT primitives exclude LUTRAM/SRL; no placement, routing, timing or physical EEM/DDR/Ethernet/DRTIO.
+75f61cc77e4797fab91d9f1a85a8e2bb7d9cbafdb11c03b18f2dacd8b6381da8
