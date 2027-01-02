@@ -1,0 +1,7 @@
+q = QuantumProgram(12)
+q.xx(8, 5, 2048)
+q.ry(5, -2048)
+q.rx(8, 2048)
+q.measure(5)
+q.measure(8)
+print("CROSS_XY_USER")

@@ -1,0 +1,12 @@
+status	PASS
+cycles	66843297
+profiles	12
+verified	16
+pulses	5
+events	49
+spad	9
+dc_rows	16
+ldac	1
+interlock_latched	1
+uart_error	0
+mailbox	2320600d

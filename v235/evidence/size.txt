@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+ 162928	     16	  82608	 245552	  3bf30	/home/runner/work/neQxtclone/neQxtclone/build/firmware232/firmware.elf

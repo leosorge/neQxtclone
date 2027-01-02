@@ -1,0 +1,72 @@
+{
+  "entry": 1048704,
+  "segments": [
+    {
+      "start": 1048576,
+      "end": 1160896,
+      "offset": 4096,
+      "file_bytes": 112320,
+      "mem_bytes": 112320,
+      "flags": 5,
+      "permissions": "R-X"
+    },
+    {
+      "start": 1160896,
+      "end": 1211504,
+      "offset": 116416,
+      "file_bytes": 50608,
+      "mem_bytes": 50608,
+      "flags": 4,
+      "permissions": "R--"
+    },
+    {
+      "start": 1211504,
+      "end": 1294128,
+      "offset": 167024,
+      "file_bytes": 16,
+      "mem_bytes": 82624,
+      "flags": 6,
+      "permissions": "RW-"
+    }
+  ],
+  "alloc_sections": [
+    {
+      "name": ".vectors",
+      "address": 1048576,
+      "bytes": 128,
+      "flags": 6,
+      "segment": "R-X"
+    },
+    {
+      "name": ".text",
+      "address": 1048704,
+      "bytes": 112192,
+      "flags": 6,
+      "segment": "R-X"
+    },
+    {
+      "name": ".rodata",
+      "address": 1160896,
+      "bytes": 50608,
+      "flags": 2,
+      "segment": "R--"
+    },
+    {
+      "name": ".data",
+      "address": 1211504,
+      "bytes": 16,
+      "flags": 3,
+      "segment": "RW-"
+    },
+    {
+      "name": ".bss",
+      "address": 1211520,
+      "bytes": 82608,
+      "flags": 3,
+      "segment": "RW-"
+    }
+  ],
+  "ram_end": 1310720,
+  "gross_free": 16592,
+  "status": "PASS"
+}

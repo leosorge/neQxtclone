@@ -1,0 +1,5 @@
+ASIX_COLLISIONS_REJECTED
+Traceback (most recent call last):
+  File "<v232>", in <module>
+  File "<v232>", in compile_plan
+ValueError: XX pair shares DDS channels

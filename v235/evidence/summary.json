@@ -1,0 +1,794 @@
+{
+  "schema": "neqxt.v235.result.v1",
+  "status": "PASS",
+  "verified_pairs": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      4
+    ],
+    [
+      0,
+      5
+    ],
+    [
+      0,
+      7
+    ],
+    [
+      0,
+      8
+    ],
+    [
+      0,
+      9
+    ],
+    [
+      0,
+      10
+    ],
+    [
+      0,
+      11
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      1,
+      5
+    ],
+    [
+      1,
+      6
+    ],
+    [
+      1,
+      8
+    ],
+    [
+      1,
+      9
+    ],
+    [
+      1,
+      10
+    ],
+    [
+      1,
+      11
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      2,
+      9
+    ],
+    [
+      2,
+      10
+    ],
+    [
+      2,
+      11
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      3,
+      8
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      3,
+      11
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      4,
+      7
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      4,
+      9
+    ],
+    [
+      4,
+      11
+    ],
+    [
+      5,
+      6
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      5,
+      10
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      6,
+      10
+    ],
+    [
+      6,
+      11
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      7,
+      10
+    ],
+    [
+      7,
+      11
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      8,
+      11
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      10,
+      11
+    ]
+  ],
+  "blocked_pairs": [
+    [
+      0,
+      6
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      3,
+      9
+    ],
+    [
+      4,
+      10
+    ],
+    [
+      5,
+      11
+    ]
+  ],
+  "matrix_total": 66,
+  "cross_model": {
+    "pair": [
+      5,
+      8
+    ],
+    "ideal_ms_fidelity": 0.9999999999999999,
+    "scope": "model only"
+  },
+  "cases": [
+    {
+      "test": "all12",
+      "xx_pairs": [],
+      "status": "PASS",
+      "cycles": 82343299,
+      "profiles": 48,
+      "verified": 16,
+      "pulses": 24,
+      "events": 188,
+      "spad": 1,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "pmp_probes": 7
+    },
+    {
+      "test": "bad_pairs",
+      "xx_pairs": [],
+      "status": "REJECT",
+      "cycles": 54968297,
+      "profiles": 0,
+      "verified": 0,
+      "pulses": 0,
+      "events": 4,
+      "spad": 4,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320bad0",
+      "pmp_probes": 7
+    },
+    {
+      "test": "batch0",
+      "xx_pairs": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ]
+      ],
+      "status": "PASS",
+      "cycles": 79343298,
+      "profiles": 44,
+      "verified": 16,
+      "pulses": 12,
+      "events": 134,
+      "spad": 1,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "pmp_probes": 7
+    },
+    {
+      "test": "batch1",
+      "xx_pairs": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "status": "PASS",
+      "cycles": 79343298,
+      "profiles": 44,
+      "verified": 16,
+      "pulses": 12,
+      "events": 134,
+      "spad": 1,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "pmp_probes": 7
+    },
+    {
+      "test": "batch2",
+      "xx_pairs": [
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ]
+      ],
+      "status": "PASS",
+      "cycles": 79343296,
+      "profiles": 44,
+      "verified": 16,
+      "pulses": 12,
+      "events": 134,
+      "spad": 1,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "pmp_probes": 7
+    },
+    {
+      "test": "batch3",
+      "xx_pairs": [
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          4,
+          11
+        ]
+      ],
+      "status": "PASS",
+      "cycles": 79343298,
+      "profiles": 44,
+      "verified": 16,
+      "pulses": 12,
+      "events": 134,
+      "spad": 1,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "pmp_probes": 7
+    },
+    {
+      "test": "batch4",
+      "xx_pairs": [
+        [
+          5,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          11
+        ]
+      ],
+      "status": "PASS",
+      "cycles": 79343297,
+      "profiles": 44,
+      "verified": 16,
+      "pulses": 12,
+      "events": 134,
+      "spad": 1,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "pmp_probes": 7
+    },
+    {
+      "test": "batch5",
+      "xx_pairs": [
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "status": "PASS",
+      "cycles": 79343296,
+      "profiles": 44,
+      "verified": 16,
+      "pulses": 12,
+      "events": 134,
+      "spad": 1,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "pmp_probes": 7
+    },
+    {
+      "test": "bell",
+      "xx_pairs": [
+        [
+          0,
+          1
+        ]
+      ],
+      "status": "PASS",
+      "cycles": 70468298,
+      "profiles": 22,
+      "verified": 16,
+      "pulses": 10,
+      "events": 84,
+      "spad": 2,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "pmp_probes": 7
+    },
+    {
+      "test": "cross_xy",
+      "xx_pairs": [
+        [
+          5,
+          8
+        ]
+      ],
+      "status": "PASS",
+      "cycles": 66843297,
+      "profiles": 12,
+      "verified": 16,
+      "pulses": 5,
+      "events": 49,
+      "spad": 9,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "pmp_probes": 7
+    },
+    {
+      "test": "cross_yx",
+      "xx_pairs": [
+        [
+          5,
+          8
+        ]
+      ],
+      "status": "PASS",
+      "cycles": 66843297,
+      "profiles": 12,
+      "verified": 16,
+      "pulses": 5,
+      "events": 49,
+      "spad": 9,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "pmp_probes": 7
+    },
+    {
+      "test": "cross_zz",
+      "xx_pairs": [
+        [
+          5,
+          8
+        ]
+      ],
+      "status": "PASS",
+      "cycles": 64968296,
+      "profiles": 8,
+      "verified": 16,
+      "pulses": 3,
+      "events": 35,
+      "spad": 9,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "pmp_probes": 7
+    },
+    {
+      "test": "qasm",
+      "xx_pairs": [
+        [
+          0,
+          1
+        ]
+      ],
+      "status": "PASS",
+      "cycles": 73093296,
+      "profiles": 22,
+      "verified": 16,
+      "pulses": 10,
+      "events": 84,
+      "spad": 2,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320600d",
+      "pmp_probes": 7
+    },
+    {
+      "test": "repeated_readout",
+      "xx_pairs": [],
+      "status": "REJECT",
+      "cycles": 53218298,
+      "profiles": 0,
+      "verified": 0,
+      "pulses": 0,
+      "events": 4,
+      "spad": 4,
+      "dc_rows": 16,
+      "ldac": 1,
+      "interlock_latched": 1,
+      "uart_error": 0,
+      "mailbox": "2320bad0",
+      "pmp_probes": 7
+    }
+  ],
+  "base_sha256": "3d3c8b41c9a27fc78d3f8d13beee3b16330ca1dccb9acfe4b3a5305bba01d4cb",
+  "simulator_sha256": "54021b4b527ccb6dbe9686f2b288e02ad52b238589497f20b0a6706904ab9b33"
+}

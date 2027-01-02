@@ -1,0 +1,12 @@
+status	REJECT
+cycles	54968297
+profiles	0
+verified	0
+pulses	0
+events	4
+spad	4
+dc_rows	16
+ldac	1
+interlock_latched	1
+uart_error	0
+mailbox	2320bad0
