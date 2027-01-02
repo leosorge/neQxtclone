@@ -52,6 +52,7 @@ module rtio225 #(parameter TICKS_US=125, HALF=16, LOCK_TRIES=100, RAM_STYLE="blo
   (we? ((!event_stb&&permit)&&(profile_write||addr==32'h9280)):
        (status_addr||addr==32'h9280));
  wire host_ack=cyc&&stb&&host_sel&&host_legal;
+ wire fully_ready=&init_ready;
  reg [31:0] host_data;
  always @* begin
    host_data=0;
@@ -97,7 +98,6 @@ module rtio225 #(parameter TICKS_US=125, HALF=16, LOCK_TRIES=100, RAM_STYLE="blo
  else if(local_ack&&we)begin if(addr==32'h9100)begin stage_low<=wdata;low_valid<=1;end
  else low_valid<=0;end
 
- wire fully_ready=&init_ready;
  reg sync_enable;
  assign sync_candidate=permit&&dds_configured&&!maintenance_fault&&sync_enable&&fully_ready?{3{now[0]}}:3'b0;
  assign dds_update=m_update|p_update;
