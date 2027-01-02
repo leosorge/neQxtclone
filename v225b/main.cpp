@@ -3,7 +3,7 @@
 #include <iostream>
 int main(int argc,char **argv){
   Verilated::commandArgs(argc,argv); Vneqxt_soc_v225b top;
-  auto tick=[&](unsigned n){top.clk=0;top.ttl_in=(n/8)&1;top.eval();top.clk=1;top.eval();};
+  auto tick=[&](unsigned n){top.clk=0;top.ttl_in=14|((n/8)&1);top.eval();top.clk=1;top.eval();};
   top.clk=0; top.rst=1; top.interlock_ok=1;top.irq_external=0;
   top.uart_rx=1;top.dc_configured=1;top.dds_configured=0;top.sampler_configured=1;
   top.oven_configured=1;top.urukul_rev9=0;top.dds_miso=0;top.adc_miso=1;
@@ -20,6 +20,7 @@ int main(int argc,char **argv){
       std::cerr<<"FAIL cycle "<<n<<" errors="<<top.errors<<" RTIO="<<unsigned(top.rtio_errors)<<" PC="<<std::hex<<top.dbg_pc<<" epc="<<top.dbg_exception_pc<<" mailbox="<<top.sim_mailbox<<"\n";return 1;
     }
     if(top.sim_mailbox==0x225b600d){
+      std::cout<<"Pre-interlock: oven_seen="<<saw_oven<<" oven_candidate="<<unsigned(top.oven_candidate)<<" faults="<<unsigned(top.faults)<<" RTIO_errors="<<unsigned(top.rtio_errors)<<"\n";
       bool pass=frames==16&&commits==1&&saw_oven&&saw_uart&&!top.oven_candidate&&top.spad_count>0&&top.rtio_events==6&&!top.rtio_errors&&!top.faults;
       top.interlock_ok=0;for(unsigned i=0;i<8;i++)tick(i);
       pass&=!top.permit;top.interlock_ok=1;for(unsigned i=0;i<8;i++)tick(i);
