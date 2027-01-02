@@ -71,7 +71,7 @@ function finish(){if(timeout)clearTimeout(timeout);timeout=null;if(worker)worker
 function run(){
  if(busy)return;
  const code=$('code').value,shots=Number($('shots').value),seed=Number($('seed').value);
- if(!code.trim()||code.length>50000||!Number.isInteger(shots)||shots<0||shots>10000||!Number.isInteger(seed)||seed<0||seed>4294967295){setStatus('Codice o parametri fuori intervallo.','error');return;}
+ if(!$('shots').value.trim()||!$('seed').value.trim()||!code.trim()||code.length>50000||!Number.isInteger(shots)||shots<0||shots>10000||!Number.isInteger(seed)||seed<0||seed>4294967295){setStatus('Codice o parametri fuori intervallo.','error');return;}
  busy=true;$('run').disabled=true;$('stop').disabled=false;$('example').disabled=true;$('console').textContent='';setStatus('Avvio interprete…');
  $('resultStatus').textContent=result?'Risultati precedenti · nuova esecuzione in corso':'Esecuzione in corso…';
  worker=new Worker(new URL('./worker.mjs',import.meta.url),{type:'module'});
